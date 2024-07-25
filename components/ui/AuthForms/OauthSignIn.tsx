@@ -15,11 +15,10 @@ type OAuthProviders = {
 export default function OauthSignIn() {
   const oAuthProviders: OAuthProviders[] = [
     {
-      name: 'github',
-      displayName: 'GitHub',
+      name: 'google',
+      displayName: 'Google',
       icon: <Github className="h-5 w-5" />
     }
-    /* Add desired OAuth providers here */
   ];
   const [isSubmitting, setIsSubmitting] = useState(false);
 
