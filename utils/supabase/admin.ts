@@ -57,14 +57,16 @@ const upsertPriceRecord = async (
   maxRetries = 3
 ) => {
   const priceData: Price = {
-    id: price.id,
-    product_id: typeof price.product === 'string' ? price.product : '',
     active: price.active,
     currency: price.currency,
-    type: price.type,
-    unit_amount: price.unit_amount ?? null,
+    description: null,
+    id: price.id,
     interval: price.recurring?.interval ?? null,
     interval_count: price.recurring?.interval_count ?? null,
+    metadata: price.metadata,
+    product_id: typeof price.product === 'string' ? price.product : '',
+    type: price.type,
+    unit_amount: price.unit_amount ?? null,
     trial_period_days: price.recurring?.trial_period_days ?? TRIAL_PERIOD_DAYS
   };
 
