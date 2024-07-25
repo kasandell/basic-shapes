@@ -3,10 +3,8 @@
 import Button from '@/components/ui/Button';
 import { signInWithOAuth } from '@/utils/auth-helpers/client';
 import { type Provider } from '@supabase/supabase-js';
-import { Github } from 'lucide-react';
 import { useState } from 'react';
-import Image from 'next/image';
-import google from ""
+import Google from '@/components/icons/Google';
 
 type OAuthProviders = {
   name: Provider;
@@ -19,11 +17,7 @@ export default function OauthSignIn() {
     {
       name: 'google',
       displayName: 'Google',
-      icon: <img
-        src="/google.svg"
-        alt="google.com Logo"
-        className="h-5 w-5"
-      />
+      icon: <Google className="h-5 w-5" />
     }
   ];
   const [isSubmitting, setIsSubmitting] = useState(false);
