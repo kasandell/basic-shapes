@@ -37,3 +37,12 @@ export const getUserDetails = cache(async (supabase: SupabaseClient) => {
     .single();
   return userDetails;
 });
+
+// TODO: i need this to cache, but also to be able to invalidate that cache
+export const getAgeVerified = async (supabase: SupabaseClient) => {
+  const { data: ageVerified } = await supabase
+    .from('users')
+    .select('age_verified')
+    .single();
+  return ageVerified?.age_verified;
+};
