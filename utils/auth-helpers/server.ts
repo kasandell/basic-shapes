@@ -5,6 +5,8 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { getURL, getErrorRedirect, getStatusRedirect } from 'utils/helpers';
 import { getAuthTypes } from 'utils/auth-helpers/settings';
+import { setAgeVerified } from '../supabase/admin';
+import { getUser } from '../supabase/queries';
 
 function isValidEmail(email: string) {
   var regex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
@@ -333,4 +335,42 @@ export async function updateName(formData: FormData) {
       'Your name could not be updated.'
     );
   }
+}
+
+export async function verifyAge(formData: FormData) {
+  const ageVerification = Boolean(formData.get('ageVerification'))
+  let redirectPath: string;
+
+  // Check that the password and confirmation match
+  if (!ageVerification) {
+    return  getErrorRedirect(
+      '/signin/password_signin',
+      'Hmm... Something went wrong.',
+      'You need to verify you are of age.'
+    );
+  }
+  const supabase = createClient();
+  const user = await getUser(supabase);
+  if (!user) {
+    return getErrorRedirect(
+      '/signin/password_signin',
+      'Hmm... Something went wrong.',
+      'You need to be signed in',
+    );
+  }
+  try {
+    setAgeVerified(user);
+  } catch (error) {
+    console.log(error);
+    return getErrorRedirect(
+      '/signin/password_signin',
+      'Your age could not be verified.',
+    );
+
+  }
+  return getStatusRedirect(
+    '/',
+    'Success!',
+    'Your age has been verified.'
+  );
 }

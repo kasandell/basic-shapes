@@ -3,9 +3,11 @@ import { stripe } from '@/utils/stripe/config';
 import { createClient } from '@supabase/supabase-js';
 import Stripe from 'stripe';
 import type { Database, Tables, TablesInsert } from 'types_db';
+import type { User as SupabaseUser } from '@supabase/supabase-js';
 
 type Product = Tables<'products'>;
 type Price = Tables<'prices'>;
+type User = Tables<'users'>;
 
 // Change to control trial period length
 const TRIAL_PERIOD_DAYS = 0;
@@ -16,6 +18,20 @@ const supabaseAdmin = createClient<Database>(
   process.env.NEXT_PUBLIC_SUPABASE_URL || '',
   process.env.SUPABASE_SERVICE_ROLE_KEY || ''
 );
+
+const setAgeVerified = async (user: SupabaseUser) => {
+  const ageVerified = {
+    age_verified: true,
+  };
+
+  const { error: upsertError } = await supabaseAdmin
+    .from('users')
+    .update(ageVerified)
+    .eq('id', user.id);
+  if (upsertError)
+    throw new Error(`Age verification insert/update failed: ${upsertError.message}`);
+  console.log(`Age verification inserted/updated: ${user.id}`);
+};
 
 const upsertProductRecord = async (product: Stripe.Product) => {
   const productData: Product = {
@@ -283,6 +299,7 @@ const manageSubscriptionStatusChange = async (
 };
 
 export {
+  setAgeVerified,
   upsertProductRecord,
   upsertPriceRecord,
   deleteProductRecord,

@@ -1,0 +1,1 @@
+alter table users add column age_verified boolean not null default false;
