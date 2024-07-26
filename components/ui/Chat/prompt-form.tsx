@@ -2,11 +2,7 @@
 
 import * as React from 'react'
 import Textarea from 'react-textarea-autosize'
-//import { useActions, useUIState } from 'ai/rsc'
-import { UserMessage } from './message'
-//import { type AI } from '@/lib/chat/actions'
 import Button from '@/components/ui/Button/Button'
-//import { IconArrowElbow, IconPlus } from '@/components/ui/icons'
 import { Waveform, WaveSine } from '@phosphor-icons/react'
 import {
   Tooltip,
@@ -14,10 +10,9 @@ import {
   TooltipTrigger
 } from '@/components/ui/Tooltip/tooltip'
 import { useEnterSubmit } from '@/lib/hooks/use-enter-submit'
-import { nanoid } from 'nanoid'
 import { useRouter } from 'next/navigation'
 import { ModelTypeDropdown } from './model-type-dropdown'
-// <ArrowElbowDownLeft size={16} />
+import { SynthType } from '@/constants/synth-type'
 
 const placeholders = [
   "A gritty tech house bass like...",
@@ -31,15 +26,21 @@ function choose(choices: any[]) {
 
 export function PromptForm({
   input,
-  setInput
+  setInput,
+  synth,
+  setSynth,
+  onSubmit
 }: {
-  input: string
-  setInput: (value: string) => void
+  input: string,
+  setInput: (value: string) => void,
+  synth: SynthType
+  setSynth: (value: SynthType) => void,
+  onSubmit: () => void
 }) {
-  const router = useRouter()
+  //const router = useRouter()
   const { formRef, onKeyDown } = useEnterSubmit()
   const inputRef = React.useRef<HTMLTextAreaElement>(null)
-  const [_, setMessages] = React.useState([]);
+  //const [_, setMessages] = React.useState([]);
 
   React.useEffect(() => {
     if (inputRef.current) {
@@ -50,12 +51,16 @@ export function PromptForm({
   return (
     <form
       ref={formRef}
+      method="post"
       onSubmit={async (e: any) => {
+        // prevent submission from rerendering page
+        e.preventDefault()
+        onSubmit()
       }}
     >
       <div className="relative flex flex-col max-h-60 mx-32 grow flex-col overflow-hidden bg-background px-32 sm:rounded-md sm:border sm:px-32">
         <div className="absolute left-0 top-[4px] sm:left-4">
-          <ModelTypeDropdown />
+          <ModelTypeDropdown value={synth} setValue={setSynth} options={SynthType}/>
         </div>
         <Textarea
           ref={inputRef}
