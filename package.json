@@ -22,6 +22,8 @@
     "supabase:pull": "npx supabase db pull"
   },
   "dependencies": {
+    "@headlessui/react": "^2.1.2",
+    "@heroicons/react": "^2.1.5",
     "@nextui-org/modal": "^2.0.39",
     "@phosphor-icons/react": "^2.1.7",
     "@radix-ui/react-toast": "^1.1.5",
