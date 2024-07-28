@@ -13,9 +13,8 @@ export default async function run(input: string, synthType: SynthType) {
     await new Promise(f => setTimeout(f, 5000));
     const prompt = await createPrompt(input)
     const output = await callModel(prompt)
-    const synth = SynthType.Serum
-    return <SynthOutput synth={synth} output={output} />
-    //return (<div>Hi!</div>)
+    //const synth = SynthType.Serum
+    return <SynthOutput synth={synthType} output={output} />
   } catch(error) {
     if (error instanceof SanitizationError) {
       // should charge users credits for being pain in my assholes

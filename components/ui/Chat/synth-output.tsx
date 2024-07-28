@@ -8,7 +8,6 @@ export function SynthOutput({synth, output}: {
   return (
     <div className="relative flex flex-col mx-32 grow flex-col overflow-hidden bg-background px-32 sm:rounded-md sm:border sm:px-32">
       <h2>{synth}</h2>
-      {output}
       <SerumInterface />
     </div>
   )
