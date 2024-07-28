@@ -28,12 +28,14 @@ export function Chat() {
     }
     setIsGenerating(false);
   }
+
+  //{ output ? <SynthOutput synth={synth} output={output} /> : <div></div>}
   return (
     <div className="">
       <PromptForm input={input} setInput={setInput} synth={synth} setSynth={setSynth} onSubmit={onSubmit}/>
       { isGenerating ? <LoadingDots />: <div></div>}
       { didError ? <div>Something went wrong</div> : <div></div>}
-      { output ? <SynthOutput synth={synth} output={output} /> : <div></div>}
+      { output ? output : <div></div>}
     </div>
   )
 
