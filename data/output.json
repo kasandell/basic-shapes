@@ -1,0 +1,42 @@
+{
+  "synth": {
+    "osc_a": {
+      "shape": "SAW",
+      "unison": 4,
+      "detune": 0.3,
+      "blend": 80,
+      "phase": 0,
+      "rand": 10,
+      "pan": 0,
+      "level": 90
+    },
+    "osc_b": {
+      "shape": "SQUARE",
+      "unison": 2,
+      "detune": 0.1,
+      "blend": 70,
+      "phase": 180,
+      "rand": 5,
+      "pan": 0,
+      "level": 40
+    },
+    "sub": {
+      "shape": "SINE",
+      "direct_out": false,
+      "pan": 0,
+      "level": 60,
+      "octave": -1
+    },
+    "filter": {
+      "filter_osc_a": true,
+      "filter_osc_b": true,
+      "filter_noise": false,
+      "filter_sub": true,
+      "cutoff": 300,
+      "resonance": 40,
+      "pan": 0,
+      "drive": 20,
+      "mix": 100
+    }
+  }
+}

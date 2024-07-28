@@ -8,6 +8,8 @@ import {
   getUser,
   getUserDetails
 } from '@/utils/supabase/queries';
+import { Chat } from '@/components/ui/Chat/chat';
+import { TooltipProvider } from '@radix-ui/react-tooltip';
 
 export default async function PricingPage() {
   const supabase = createClient();
@@ -35,7 +37,9 @@ export default async function PricingPage() {
   } 
   return (
     <div>
-      Welcome
+      <TooltipProvider>
+        <Chat />
+      </TooltipProvider>
     </div>
         
   );

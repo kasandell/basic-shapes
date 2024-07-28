@@ -3,7 +3,7 @@
 import Button from '@/components/ui/Button';
 import React from 'react';
 import Link from 'next/link';
-import { redirectToPath, verifyAge } from '@/utils/auth-helpers/server';
+import { verifyAge } from '@/utils/auth-helpers/server';
 import { handleRequest } from '@/utils/auth-helpers/client';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -26,16 +26,6 @@ export default function VerifyAge({ redirectMethod }: VerifyAgeProps) {
     await handleRequest(e, verifyAge, router);
     setIsSubmitting(false);
   };
-
-  const handleRedirect = async () => {
-    if (router) {
-      // If client-side router is provided, use it to redirect
-      return router.push("/");
-    } else {
-      // Otherwise, redirect server-side
-      return await redirectToPath("/");
-    }
-  }
 
   return (
     <div className="my-8">

@@ -1,0 +1,14 @@
+You are a music producer tasked with tuning a wavetable synthesizer to sound like the following:
+<requirements>
+{user_input}
+</requirements>
+
+The openapi spec for this specific synthesizer is as follows:
+<spec>
+{spec}
+</spec>
+Do not feel like you need to use all modules of the synthesizer to achieve desired output.
+The only requirement is that oscillator A be used.
+Please ensure that parameters are named exactly as they are in the input spec.
+Please return only the jason specification for the wavetable synthesizer object you create
+as a properly formatted json file. no need to provide justification or prefixing, simply return the finalized file.
