@@ -3,6 +3,8 @@ import Knob from './knob';
 import Toggle from './toggle';
 import { FilterConfig } from '@/components/synths/serum/config';
 import DisableableComponent from '@/components/ui/DisableableComponent/disableable-component';
+import HiPass from '@/components/icons/filters/HiPass';
+import LoPass from '@/components/icons/filters/LoPass';
 
 type FilterProps = {
   config: FilterConfig | null
@@ -19,7 +21,9 @@ const FilterModule: React.FC<FilterProps> = ({config}: FilterProps) => (
         <button className="bg-gray-700 px-1 ml-1">{'>'}</button>
       </div>
     </div>
-    <div className="w-full h-32 bg-gray-700 mb-2"></div>
+    <div className="w-full h-32 bg-gray-700 mb-2">
+      <LoPass className={"w-full h-full"}/>
+    </div>
     <div className="flex justify-between mb-2">
       <Toggle label="A" isOn={config?.filterOscA ?? false} />
       <Toggle label="B" isOn={config?.filterOscB ?? false} />
@@ -27,11 +31,11 @@ const FilterModule: React.FC<FilterProps> = ({config}: FilterProps) => (
       <Toggle label="S" isOn={config?.filterSub ?? false} />
     </div>
     <div className="flex justify-between">
-      <Knob label="CUTOFF" value={config?.cutoff ?? 0}/>
-      <Knob label="RES" value={config?.resonance ?? 0}/>
-      <Knob label="PAN" value={config?.pan ?? 0}/>
-      <Knob label="DRIVE" value={config?.drive ?? 0}/>
-      <Knob label="MIX" value={config?.mix ?? 0}/>
+      <Knob label="CUTOFF" value={config?.cutoff ?? 0} min={8} max={22090}/>
+      <Knob label="RES" value={config?.resonance ?? 0} min={0} max={100}/>
+      <Knob label="PAN" value={config?.pan ?? 0} min={-50} max={50}/>
+      <Knob label="DRIVE" value={config?.drive ?? 0} min={0} max={100}/>
+      <Knob label="MIX" value={config?.mix ?? 0} min={0} max={100}/>
     </div>
   </div>
   </DisableableComponent>

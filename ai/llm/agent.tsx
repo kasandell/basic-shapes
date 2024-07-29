@@ -14,16 +14,13 @@ export default async function run(input: string, synthType: SynthType) {
   try {
     console.log("running")
     await sanitize(input)
-    await new Promise(f => setTimeout(f, 1000));
+    await new Promise(f => setTimeout(f, 1));
     const prompt = await createPrompt(input)
     const output = await callModel(prompt)
     var obj = JSON.parse(output);
-    console.log(obj);
     obj = camelcaseKeysDeep(obj);
-    console.log(obj);
+    // handle if not in synth key
     const config: SerumConfig = obj.synth;
-    console.log(config);
-    //const synth = SynthType.Serum
     return <SynthOutput synth={synthType} output={config} />
   } catch (error) {
     if (error instanceof SanitizationError) {

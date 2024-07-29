@@ -11,7 +11,7 @@
       "level": 90
     },
     "osc_b": {
-      "shape": "SQUARE",
+      "shape": "PULSE",
       "unison": 2,
       "detune": 0.1,
       "blend": 70,
