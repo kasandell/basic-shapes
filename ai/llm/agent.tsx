@@ -5,6 +5,7 @@ import { promises as fs } from 'fs';
 import { cache } from 'react';
 import { SynthOutput } from '@/components/ui/Chat/synth-output';
 import { SerumConfig } from '@/components/synths/serum/config';
+import { runAnthropic } from '@/ai/anthropic/agent';
 const camelcaseKeysDeep = require('camelcase-keys-deep');
 
 
@@ -20,7 +21,7 @@ export default async function run(input: string, synthType: SynthType) {
     var obj = JSON.parse(output);
     obj = camelcaseKeysDeep(obj);
     // handle if not in synth key
-    const config: SerumConfig = obj.synth;
+    const config: SerumConfig = 'synth' in obj ? obj.synth : obj;
     return <SynthOutput synth={synthType} output={config} />
   } catch (error) {
     if (error instanceof SanitizationError) {
@@ -42,7 +43,8 @@ async function loadSpecFile(): Promise<string> {
 }
 
 async function callModel(prompt: string): Promise<string> {
-  return await fs.readFile(process.cwd() + '/data/output.json', 'utf8')
+  //return await fs.readFile(process.cwd() + '/data/output.json', 'utf8')
+  return await runAnthropic(prompt);
 }
 
 async function sanitize(input: string): Promise<void> {
