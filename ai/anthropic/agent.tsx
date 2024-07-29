@@ -9,6 +9,7 @@ export async function runAnthropic(input: string) {
   const message = await anthropic.messages.create({
     max_tokens: 1024,
     messages: [{ role: 'user', content: input }],
+    temperature: 1.0,
     model: process.env['ANTHROPIC_MODEL_NAME'] ?? "claude-3-5-sonnet-20240620"
   }).catch(async (err) => {
     if (err instanceof Anthropic.APIError) {
