@@ -4,18 +4,25 @@ import { LLMException, SanitizationError } from '@/ai/llm/exception';
 import { promises as fs } from 'fs';
 import { cache } from 'react';
 import { SynthOutput } from '@/components/ui/Chat/synth-output';
+import { SerumConfig } from '@/components/synths/serum/config';
+const camelcaseKeysDeep = require('camelcase-keys-deep');
+
 
 
 export default async function run(input: string, synthType: SynthType) {
   "use server"
   try {
+    console.log("running")
     await sanitize(input)
-    await new Promise(f => setTimeout(f, 5000));
+    await new Promise(f => setTimeout(f, 1));
     const prompt = await createPrompt(input)
     const output = await callModel(prompt)
-    //const synth = SynthType.Serum
-    return <SynthOutput synth={synthType} output={output} />
-  } catch(error) {
+    var obj = JSON.parse(output);
+    obj = camelcaseKeysDeep(obj);
+    // handle if not in synth key
+    const config: SerumConfig = obj.synth;
+    return <SynthOutput synth={synthType} output={config} />
+  } catch (error) {
     if (error instanceof SanitizationError) {
       // should charge users credits for being pain in my assholes
     }

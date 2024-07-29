@@ -1,9 +1,17 @@
 import React from 'react';
 import Knob from './knob';
 import Toggle from './toggle';
+import { FilterConfig } from '@/components/synths/serum/config';
+import DisableableComponent from '@/components/ui/DisableableComponent/disableable-component';
+import HiPass from '@/components/icons/filters/HiPass';
+import LoPass from '@/components/icons/filters/LoPass';
 
+type FilterProps = {
+  config: FilterConfig | null
+}
 
-const FilterModule: React.FC = () => (
+const FilterModule: React.FC<FilterProps> = ({config}: FilterProps) => (
+  <DisableableComponent disabled={config === null}>
   <div className="bg-gray-800 p-2 rounded-lg">
     <div className="flex justify-between mb-2">
       <span className="text-gray-400">FILTER</span>
@@ -13,22 +21,24 @@ const FilterModule: React.FC = () => (
         <button className="bg-gray-700 px-1 ml-1">{'>'}</button>
       </div>
     </div>
-    <div className="w-full h-32 bg-gray-700 mb-2"></div>
+    <div className="w-full h-32 bg-gray-700 mb-2">
+      <LoPass className={"w-full h-full"}/>
+    </div>
     <div className="flex justify-between mb-2">
-      <Toggle label="A" isOn={true} />
-      <Toggle label="B" isOn={true} />
-      <Toggle label="N" isOn={false} />
-      <Toggle label="S" isOn={false} />
+      <Toggle label="A" isOn={config?.filterOscA ?? false} />
+      <Toggle label="B" isOn={config?.filterOscB ?? false} />
+      <Toggle label="N" isOn={config?.filterNoise ?? false} />
+      <Toggle label="S" isOn={config?.filterSub ?? false} />
     </div>
     <div className="flex justify-between">
-      <Knob label="CUTOFF" value={0}/>
-      <Knob label="RES" value={0}/>
-      <Knob label="PAN" value={0}/>
-      <Knob label="DRIVE" value={0}/>
-      <Knob label="FAT" value={0}/>
-      <Knob label="MIX" value={0}/>
+      <Knob label="CUTOFF" value={config?.cutoff ?? 0} min={8} max={22090}/>
+      <Knob label="RES" value={config?.resonance ?? 0} min={0} max={100}/>
+      <Knob label="PAN" value={config?.pan ?? 0} min={-50} max={50}/>
+      <Knob label="DRIVE" value={config?.drive ?? 0} min={0} max={100}/>
+      <Knob label="MIX" value={config?.mix ?? 0} min={0} max={100}/>
     </div>
   </div>
+  </DisableableComponent>
 );
 
 export default FilterModule;
