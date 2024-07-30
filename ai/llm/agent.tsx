@@ -22,12 +22,13 @@ export default async function run(input: string, synthType: SynthType) {
     obj = camelcaseKeysDeep(obj);
     // handle if not in synth key
     const config: SerumConfig = 'synth' in obj ? obj.synth : obj;
-    return <SynthOutput synth={synthType} output={config} />
+    return {output: config, component: <SynthOutput synth={synthType} output={config} />}
   } catch (error) {
+    console.log(error)
     if (error instanceof SanitizationError) {
       // should charge users credits for being pain in my assholes
+      throw error;
     }
-    console.log(error)
     throw new LLMException("error running :/")
   }
 }

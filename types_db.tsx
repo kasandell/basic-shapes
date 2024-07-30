@@ -57,6 +57,67 @@ export type Database = {
           },
         ]
       }
+      generation_credits: {
+        Row: {
+          count: number
+          dt_created: string | null
+          expires_on: string | null
+          user_id: string
+        }
+        Insert: {
+          count: number
+          dt_created?: string | null
+          expires_on?: string | null
+          user_id: string
+        }
+        Update: {
+          count?: number
+          dt_created?: string | null
+          expires_on?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "generation_credits_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      generation_history: {
+        Row: {
+          dt_created: string | null
+          id: number
+          output: Json | null
+          prompt: string
+          user_id: string
+        }
+        Insert: {
+          dt_created?: string | null
+          id?: number
+          output?: Json | null
+          prompt: string
+          user_id: string
+        }
+        Update: {
+          dt_created?: string | null
+          id?: number
+          output?: Json | null
+          prompt?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "generation_history_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       prices: {
         Row: {
           active: boolean | null
@@ -243,7 +304,12 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      decrement_generations: {
+        Args: {
+          id: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       pricing_plan_interval: "day" | "week" | "month" | "year"
@@ -538,6 +604,10 @@ export type Database = {
           metadata: Json
           updated_at: string
         }[]
+      }
+      operation: {
+        Args: Record<PropertyKey, never>
+        Returns: string
       }
       search: {
         Args: {

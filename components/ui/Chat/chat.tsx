@@ -5,6 +5,7 @@ import { SynthType } from '@/constants/synth-type';
 import { SynthOutput } from '@/components/ui/Chat/synth-output';
 import run from '@/ai/llm/agent';
 import LoadingDots from '@/components/ui/LoadingDots';
+import guardedRun from '@/ai/llm/guard';
 
 export function Chat() {
   const [input, setInput] = useState("")
@@ -18,7 +19,7 @@ export function Chat() {
     setIsGenerating(true);
     try {
       // todo: need to obfuscate this to run on server
-      const llm = await run(input, synth);
+      const llm = await guardedRun(input, synth);
       console.log(llm);
       // @ts-ignore
       setOutput(llm)

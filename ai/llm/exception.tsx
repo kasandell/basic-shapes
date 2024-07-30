@@ -14,3 +14,11 @@ export class LLMException extends Error {
     Object.setPrototypeOf(this, LLMException.prototype);
   }
 }
+
+export class InsufficientCreditsException extends Error {
+  constructor(msg: string) {
+    super(msg);
+    // Set the prototype explicitly.
+    Object.setPrototypeOf(this, LLMException.prototype);
+  }
+}

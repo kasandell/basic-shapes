@@ -46,3 +46,11 @@ export const getAgeVerified = async (supabase: SupabaseClient) => {
     .single();
   return ageVerified?.age_verified;
 };
+
+export const getGenerationCredits = async(supabase: SupabaseClient) => {
+  const { data: count } = await supabase
+    .from('generation_credits')
+    .select('count')
+    .single();
+  return count?.count;
+}

@@ -5,8 +5,9 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { getURL, getErrorRedirect, getStatusRedirect } from 'utils/helpers';
 import { getAuthTypes } from 'utils/auth-helpers/settings';
-import { setAgeVerified } from '../supabase/admin';
+import { insertGenerationCredits, setAgeVerified } from '../supabase/admin';
 import { getUser } from '../supabase/queries';
+import { STARTER_GENERATION_CREDITS } from '@/constants/general';
 
 function isValidEmail(email: string) {
   var regex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
@@ -359,7 +360,8 @@ export async function verifyAge(formData: FormData) {
     );
   }
   try {
-    setAgeVerified(user);
+    await setAgeVerified(user);
+    await insertGenerationCredits(user, STARTER_GENERATION_CREDITS);
   } catch (error) {
     console.log(error);
     return getErrorRedirect(

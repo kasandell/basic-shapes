@@ -1,0 +1,1 @@
+export const STARTER_GENERATION_CREDITS = 50;

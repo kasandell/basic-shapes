@@ -1,13 +1,15 @@
 import { toDateTime } from '@/utils/helpers';
 import { stripe } from '@/utils/stripe/config';
-import { createClient } from '@supabase/supabase-js';
+import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import Stripe from 'stripe';
-import type { Database, Tables, TablesInsert } from 'types_db';
+import type { Database, Json, Tables, TablesInsert } from 'types_db';
 import type { User as SupabaseUser } from '@supabase/supabase-js';
 
 type Product = Tables<'products'>;
 type Price = Tables<'prices'>;
 type User = Tables<'users'>;
+type GenerationCredit = Tables<'generation_credits'>;
+type GenerationHistory = Tables<'generation_history'>;
 
 // Change to control trial period length
 const TRIAL_PERIOD_DAYS = 0;
@@ -18,6 +20,34 @@ const supabaseAdmin = createClient<Database>(
   process.env.NEXT_PUBLIC_SUPABASE_URL || '',
   process.env.SUPABASE_SERVICE_ROLE_KEY || ''
 );
+
+const getGenerationCreditsAdmin = async() => {
+  const { data: count } = await supabaseAdmin
+    .from('generation_credits')
+    .select('count')
+    .single();
+  return count?.count;
+}
+
+const getGenerationCreditsExpiredAdmin = async() => {
+  const { data: expiry } = await supabaseAdmin
+    .from('generation_credits')
+    .select('expires_on')
+    .single();
+
+
+  if (expiry && expiry.expires_on) {
+    const expDate = new Date(expiry.expires_on)
+    const nowDate = new Date()
+    //console.log(expDate.toISOString(), nowDate.toISOString());
+    return expDate < nowDate;
+  } else {
+    // if no expiry, good forever
+    return false;
+  }
+}
+
+
 
 const setAgeVerified = async (user: SupabaseUser) => {
   const ageVerified = {
@@ -31,6 +61,68 @@ const setAgeVerified = async (user: SupabaseUser) => {
   if (upsertError)
     throw new Error(`Age verification insert/update failed: ${upsertError.message}`);
   console.log(`Age verification inserted/updated: ${user.id}`);
+};
+
+const decreaseGenerationCount = async (user: SupabaseUser) => {
+
+  const { error: upsertError } = await supabaseAdmin
+    // @ts-ignore
+    .rpc('decrement_generations', {id: user.id});
+  if (upsertError)
+    throw new Error(`Decrease generations failed: ${upsertError.message}`);
+};
+
+const insertGenerationCredits = async (user: SupabaseUser, count: number) => {
+  const generationCount = {
+    user_id: user.id,
+    count: count,
+  };
+
+  const { error: insertError } = await supabaseAdmin
+    .from('generation_credits')
+    .insert(generationCount);
+  if (insertError)
+    throw new Error(`Credit insert failed: ${insertError.message}`);
+  console.log(`Credits updated: ${user.id}`);
+};
+
+const updateGenerationCredits = async (user: SupabaseUser, count: number, expiry: Date | undefined) => {
+  var generationCount;
+  if (expiry) {
+    generationCount = {
+      user_id: user.id,
+      count: count,
+      expires_on: expiry.toISOString()
+    };
+
+  } else {
+    generationCount = {
+      user_id: user.id,
+      count: count,
+    };
+  }
+
+  const { error: upsertError } = await supabaseAdmin
+    .from('generation_credits')
+    .update(generationCount);
+  if (upsertError)
+    throw new Error(`Credit update failed: ${upsertError.message}`);
+  console.log(`Credits update: ${user.id}`);
+};
+
+const insertGenerationHistory = async (user: SupabaseUser, prompt: string, output: Json | undefined) => {
+  const row = {
+    user_id: user.id,
+    prompt: prompt,
+    output: output,
+  };
+
+  const { error: insertError } = await supabaseAdmin
+    .from('generation_history')
+    .insert(row);
+  if (insertError)
+    throw new Error(`History insert failed: ${insertError.message}`);
+  console.log(`History inserted: ${user.id}`);
 };
 
 const upsertProductRecord = async (product: Stripe.Product) => {
@@ -302,6 +394,12 @@ const manageSubscriptionStatusChange = async (
 
 export {
   setAgeVerified,
+  getGenerationCreditsExpiredAdmin,
+  getGenerationCreditsAdmin,
+  insertGenerationHistory,
+  insertGenerationCredits,
+  updateGenerationCredits,
+  decreaseGenerationCount,
   upsertProductRecord,
   upsertPriceRecord,
   deleteProductRecord,
