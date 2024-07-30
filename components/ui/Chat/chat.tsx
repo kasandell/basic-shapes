@@ -6,6 +6,16 @@ import { SynthOutput } from '@/components/ui/Chat/synth-output';
 import run from '@/ai/llm/agent';
 import LoadingDots from '@/components/ui/LoadingDots';
 import guardedRun from '@/ai/llm/guard';
+import path from 'path';
+
+// force data to be available
+export async function getStaticProps() {
+  //const data = //getYamlData('data/config.yaml');
+  path.resolve("data");
+  return {
+    props: {}
+  };
+}
 
 export function Chat() {
   const [input, setInput] = useState("")

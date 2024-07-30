@@ -8,3 +8,6 @@ https://www.reasonexperts.com/sound-design-creating-an-acid-bass-line.html#:~:te
 https://synthesizer-design.fandom.com/wiki/Acid_Bass#:~:text=The%20acid%20bass%20is%20mostly,with%20rapid%20movements%20in%20sequencers.
 https://www.youtube.com/shorts/BA95YCqtEnc
 https://www.youtube.com/shorts/cPJe6hGzPog
+
+## Next.js + vercel weirness 
+https://github.com/vercel/vercel/discussions/7971
