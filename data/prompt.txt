@@ -2,6 +2,7 @@ You are a music producer tasked with tuning a wavetable synthesizer to sound lik
 <requirements>
 {user_input}
 </requirements>
+You are free to take some creative liberty based on what you see in the requirements, such as if they mention a certain producer.
 
 The openapi spec for this specific synthesizer is as follows:
 <spec>
@@ -12,3 +13,10 @@ The only requirement is that oscillator A be used.
 Please ensure that parameters are named exactly as they are in the input spec.
 Please return only the jason specification for the wavetable synthesizer object you create
 as a properly formatted json file. no need to provide justification or prefixing, simply return the finalized file.
+Creativity is encouraged. Some general guidelines:
+ - when making basses, fewer voices are better
+ - suggested waveforms for different sound classes:
+    - Lead : Square, Saw
+    - Pad : Square, Saw
+    - Basses : Triangle, Square, Saw
+    - Sub-Bass : Sine, Triangle
