@@ -1,6 +1,18 @@
 import { SynthType } from '@/constants/synth-type';
 import SerumInterface from '@/components/synths/serum/serum-interface';
 import { SerumConfig } from '@/components/synths/serum/config';
+/*
+import path from 'path';
+
+// force data to be available
+export async function getStaticProps() {
+  //const data = //getYamlData('data/config.yaml');
+  path.resolve("data");
+  return {
+    props: {}
+  };
+}
+*/
 
 export function SynthOutput({synth, output}: {
   synth: SynthType,

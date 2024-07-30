@@ -6,7 +6,9 @@ import { cache } from 'react';
 import { SynthOutput } from '@/components/ui/Chat/synth-output';
 import { SerumConfig } from '@/components/synths/serum/config';
 import { runAnthropic } from '@/ai/anthropic/agent';
+import * as process from 'node:process';
 const camelcaseKeysDeep = require('camelcase-keys-deep');
+var path = require('path');
 
 
 
@@ -14,6 +16,7 @@ export default async function run(input: string, synthType: SynthType) {
   "use server"
   try {
     console.log("running")
+    console.log(process.cwd());
     await sanitize(input)
     await new Promise(f => setTimeout(f, 1));
     const prompt = await createPrompt(input)
@@ -34,13 +37,17 @@ export default async function run(input: string, synthType: SynthType) {
 }
 
 async function createPrompt(input: string): Promise<string> {
-  var prompt = await fs.readFile(process.cwd() + '/data/prompt.txt', 'utf8');
+  var pth = path.resolve(path.join(process.cwd(), 'app/data/prompt.txt'));
+  //var prompt = await fs.readFile(path.join(process.cwd(), 'data/prompt.txt'), 'utf8');
+  var prompt = await fs.readFile(pth, 'utf-8');
   const spec = await loadSpecFile();
   return prompt.replace('{user_input}', input).replace('{spec}', spec);
 }
 
 async function loadSpecFile(): Promise<string> {
-  return await fs.readFile(process.cwd() + '/data/serum.yml', 'utf8')
+  var pth = path.resolve(path.join(process.cwd(), 'app/data/serum.yml'));
+  return await fs.readFile(pth, 'utf8');
+  //return await fs.readFile(path.join(process.cwd(), '/data/serum.yml'), 'utf8')
 }
 
 async function callModel(prompt: string): Promise<string> {
