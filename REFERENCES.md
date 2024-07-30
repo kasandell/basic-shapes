@@ -13,3 +13,4 @@ https://www.youtube.com/shorts/cPJe6hGzPog
 https://github.com/vercel/vercel/discussions/7971
 https://medium.com/@boris.poehland.business/next-js-api-routes-how-to-read-files-from-directory-compatible-with-vercel-5fb5837694b9
 https://vercel.com/guides/loading-static-file-nextjs-api-route
+https://github.com/vercel/next.js/issues/46070

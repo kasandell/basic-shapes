@@ -11,12 +11,8 @@ import {
 import { Chat } from '@/components/ui/Chat/chat';
 import { TooltipProvider } from '@radix-ui/react-tooltip';
 var path = require('path');
-import { promises as fs } from 'fs';
 
 export default async function PricingPage() {
-  //const promisePath = await fs.readdir(path.resolve(path.join(process.cwd(), '/app/data')));
-  //const file = await fs.readFile(process.cwd() + '/app/data/synth.yml', 'utf8');
-  //const data = JSON.parse(file);
   const supabase = createClient();
   const [user, products, subscription, ageVerified] = await Promise.all([
     getUser(supabase),
@@ -24,13 +20,6 @@ export default async function PricingPage() {
     getSubscription(supabase),
     getAgeVerified(supabase),
   ]);
-
-  //console.log(promisePath);
-  /*
-  return <div>
-    <p>{file}</p>
-  </div>
-   */
 
   if (!user) {
     return (

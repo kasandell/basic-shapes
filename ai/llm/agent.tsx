@@ -37,16 +37,24 @@ export default async function run(input: string, synthType: SynthType) {
 }
 
 async function createPrompt(input: string): Promise<string> {
-  var pth = path.resolve(path.join(process.cwd(), 'app/data/prompt.txt'));
+  //var pth = path.resolve(path.join(process.cwd(), 'app/data/prompt.txt'));
   //var prompt = await fs.readFile(path.join(process.cwd(), 'data/prompt.txt'), 'utf8');
-  var prompt = await fs.readFile(pth, 'utf-8');
+  var pth = new URL('../spec/prompt.txt', import.meta.url)
+  console.log(pth.pathname)
+  var resolved = pth.pathname//path.resolve(pth.pathname)//path.join(process.cwd(), pth.pathname))
+  //console.log(resolved)
+  var prompt = await fs.readFile(resolved, 'utf-8');
   const spec = await loadSpecFile();
   return prompt.replace('{user_input}', input).replace('{spec}', spec);
 }
 
 async function loadSpecFile(): Promise<string> {
-  var pth = path.resolve(path.join(process.cwd(), 'app/data/serum.yml'));
-  return await fs.readFile(pth, 'utf8');
+  //var pth = path.resolve(path.join(process.cwd(), 'app/data/serum.yml'));
+  var pth = new URL('../spec/serum.yml', import.meta.url)
+  console.log(pth.pathname)
+  var resolved = pth.pathname//path.resolve(pth.pathname);//path.join(process.cwd(), pth.pathname))
+  console.log(resolved)
+  return await fs.readFile(resolved, 'utf8');
   //return await fs.readFile(path.join(process.cwd(), '/data/serum.yml'), 'utf8')
 }
 
