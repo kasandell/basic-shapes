@@ -7,7 +7,6 @@ import run from '@/ai/llm/agent';
 import LoadingDots from '@/components/ui/LoadingDots';
 import guardedRun from '@/ai/llm/guard';
 
-
 export function Chat() {
   const [input, setInput] = useState("")
   const [synth, setSynth] = useState(SynthType.Serum)

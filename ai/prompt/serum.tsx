@@ -1,0 +1,268 @@
+export const SERUM_SPEC =
+  `components:
+  schemas:
+    synth:
+      description: the wavetable synth object. note that nulling out any parameter is equivalent to turning it off. the only required param is oscillator a
+      params:
+        osc_a:
+          $ref: "#/components/schemas/oscillator"
+          required: true
+        osc_b:
+          $ref: "#/components/schemas/oscillator"
+          nullable: true
+        sub:
+          $ref: "#/components/schemas/sub"
+          nullable: true
+        noise:
+          $ref: "#/components/schemas/noise"
+          nullable: true
+        filter:
+          $ref: "#/components/schemas/filter"
+          nullable: true
+
+    oscillator:
+      params:
+        #on:
+        #  description: whether this oscillator is on. if off, no other params need to be set
+        #  $ref: "#/components/schemas/on_off"
+        #  default: true
+        shape:
+          description: the shape of the oscillator wave
+          $ref: "#/components/schemas/oscillator_shape"
+        unison:
+          description: the number of unique voices to use with this oscillator (plays the waveform on several channels)
+          type: number
+          format: integer
+          min: 1
+          max: 16
+          default: 1
+        detune:
+          description: how different the unique voices of unison should be from eachother (more detune makes a more full sound)
+          type: number
+          format: float
+          min: 0
+          max: 1
+          default: 0.5
+        blend:
+          description: how much the voices should be blended together
+          $ref: "#/components/schemas/positive_percentage"
+        phase:
+          $ref: "#/components/schemas/phase"
+        rand:
+          description: the randomization of where to start the phase value
+          $ref: "#/components/schemas/positive_percentage"
+        # figure out how to represent wt position
+        pan:
+          $ref: "#/components/schemas/pan"
+        level:
+          description: the output level of this oscillator
+          $ref: "#/components/schemas/positive_percentage"
+    sub:
+      params:
+        on:
+          description: whether this sub is on. if off, no other params need to be set
+          $ref: "#/components/schemas/on_off"
+          default: true
+        shape:
+          description: the shape of the subwoofer wave
+          $ref: "#/components/schemas/sub_shape"
+        direct_out:
+          description: whether to send the sub out without applying the filter or any additional effects
+          $ref: "#/components/schemas/on_off"
+        pan:
+          $ref: "#/components/schemas/pan"
+        level:
+          description: the output level of this subwoofer
+          $ref: "#/components/schemas/positive_percentage"
+        octave:
+          description: the octave to play the subwoofer at relative to the triggered note
+          min: -4
+          max: 4
+          default: 0
+
+    noise:
+      params:
+        # todo on noise kind
+        #on:
+        #  description: whether this noise is on. if off, no other params need to be set
+        #  $ref: "#/components/schemas/on_off"
+        #  default: true
+        direct_out:
+          description: whether to send the noise out without applying the filter or any additional effects
+          $ref: "#/components/schemas/on_off"
+          default: false
+        key_map:
+          description: whether to change the noise pitch relative to the note that was triggered
+          $ref: "#/components/schemas/on_off"
+          default: false
+        phase:
+          # todo: why is this phase not in degrees
+          description: the phase of the noise file to start playing at
+          type: integer
+          min: 0
+          max: 100
+          default: 0
+        rand:
+          description: the randomization of the start of the audio from the noise file
+          $ref: "#/components/schemas/positive_percentage"
+        pitch:
+          description: how much to modify the pitch of the noise file
+          $ref: "#/components/schemas/positive_percentage"
+          default: 50
+        pan:
+          $ref: "#/components/schemas/pan"
+        level:
+          description: the sound level of this noise
+          $ref: "#/components/schemas/positive_percentage"
+          default: 25
+
+    filter:
+      params:
+        #todo: type of filter
+        #on:
+        #  description: whether the filter is on. if off, no other params need to be set
+        #  $ref: "#/components/schemas/on_off"
+        #  default: true
+        filter_osc_a:
+          description: whether to apply the filter to the output of oscillator A
+          $ref: "#/components/schemas/on_off"
+          default: true
+        filter_osc_b:
+          description: whether to apply the filter to the output of oscillator B
+          $ref: "#/components/schemas/on_off"
+          default: false
+        filter_noise:
+          description: whether to apply the filter to the output of the noise module
+          $ref: "#/components/schemas/on_off"
+          default: true
+        filter_sub:
+          description: whether to apply the filter to the output of the sub module
+          $ref: "#/components/schemas/on_off"
+          default: true
+        cutoff:
+          description: the cutoff frequency to apply the filter at
+          $ref: "#/components/schema/frequency"
+          default: 440
+        resonance:
+          description: the amount of resonance/feedback from the filter circuit
+          $ref: "#/components/schemas/positive_percentage"
+          default: 10
+        pan:
+          $ref: "#/components/schemas/pan"
+          default: 0
+        drive:
+          description: the amount of gain to apply to the output
+          $ref: "#/components/schemas/positive_percentage"
+          default: 0
+        #fat:
+        #  description:
+        #  $ref: "#/components/schemas/positive_percentage"
+        #  default: 0
+        mix:
+          description: how wet the sound should be (how much of the filter should be applied over the input)
+          $ref: "#/components/schemas/positive_percentage"
+          default: 100
+
+    envelope:
+      params:
+        attack:
+          description: The time until the envelope reaches full value
+          $ref: "#/components/schemas/time_ms"
+        hold:
+          description: The time to hold this envelope
+          $ref: "#/components/schemas/time_ms"
+        decay:
+          description: The time until the envelope reaches its sustain value
+          $ref: "#/components/schemas/time_ms"
+        sustain:
+          description: The relative decibel amount to sustain at
+          $ref: "#/components/schemas/relative_decibel"
+        release:
+          description: The time until the envelope is fully decayed to 0 after release
+          $ref: "#/components/schemas/time_ms"
+
+    positive_percentage:
+      description: a percentage value
+      type: integer
+      min: 0
+      max: 100
+    positive_negative_percentage:
+      description: a percentage value that can be positive or negative (negative inverts the effect)
+      type: integer
+      min: -100
+      max: 100
+    on_off:
+      description: a boolean toggle representing if an element is on or off
+      type: boolean
+      default: false
+    frequency:
+      description: the frequency in Hz
+      type: number
+      format: float
+      min: 8
+      max: 22090
+    time_ms:
+      type: number
+      format: float
+      description: a time value in milliseconds
+      min: 0
+      max: 32000
+    phase:
+      description: the phase of the wave to start in (180 starts in the middle of the waveform)
+      type: integer
+      min: 0
+      max: 360
+      default: 0
+    decibel:
+      type: number
+      format: float
+      min: -140
+      max: 32
+      default: 0
+    relative_decibel:
+      description: relative decibel amount
+      type: number
+      format: float
+      min: -140
+      max: 0
+      default: 0
+    pan:
+      description: pan audio left to right (-50 is full left, 50 is full right, 0 is in the middle)
+      type: integer
+      min: -50
+      max: 50
+      default: 0
+    sub_shape:
+      description: the shape of the underlying sub wave
+      type: string
+      enum:
+        - SINE
+        - ROUND_RECTANGLE
+        - TRIANGLE
+        - SQUARE
+        - PULSE
+        - SAW
+      x-enumDescriptions:
+        SINE: a sine wave that will produce smooth and clean outputs
+        ROUND_RECTANGLE: a mix between a sine and a  square wave
+        TRIANGLE: waves are a compromise between the pulse waveforms's computery timbre with the smoothness of the sine. Triangle waveforms are the smoothest one can get while preserving the computery nature. The next waveforms will have a perceived "edge" to them, in the form of buzziness or upper-frequency sizzle, because their waveform involves a sharp slope (or no slope) to the other vertical half of the audio track.
+        SQUARE: make "beepy" and "boopy" computery noises but generally lack fuzz like the triangle. Squares are a step away from smoothness and more toward buzziness. Square waveforms drone at low frequencies, and by the nature of their upper and lower envelopes are the loudest waveform.
+        PULSE: have a slight tinny quality at the higher frequencies. At lower frequencies, they buzz and drone. They are like square waves, except that the balance of staying on one vertical half vs staying on the other vertical half can be uneven.
+        SAW: buzziest sounding of them all, sounding even harsher than a square wave, and that’s because it’s the richest in terms of harmonics.
+    oscillator_shape:
+      description: the shape of the underlying oscillator wave
+      type: string
+      enum:
+        - SINE
+        - TRIANGLE
+        - SQUARE
+        - PULSE
+        - SAW
+      x-enumDescriptions:
+        SINE: a sine wave that will produce smooth and clean outputs
+        TRIANGLE: waves are a compromise between the pulse waveforms's computery timbre with the smoothness of the sine. Triangle waveforms are the smoothest one can get while preserving the computery nature. The next waveforms will have a perceived "edge" to them, in the form of buzziness or upper-frequency sizzle, because their waveform involves a sharp slope (or no slope) to the other vertical half of the audio track.
+        SQUARE: make "beepy" and "boopy" computery noises but generally lack fuzz like the triangle. Squares are a step away from smoothness and more toward buzziness. Square waveforms drone at low frequencies, and by the nature of their upper and lower envelopes are the loudest waveform.
+        PULSE: have a slight tinny quality at the higher frequencies. At lower frequencies, they buzz and drone. They are like square waves, except that the balance of staying on one vertical half vs staying on the other vertical half can be uneven.
+        SAW: buzziest sounding of them all, sounding even harsher than a square wave, and that’s because it’s the richest in terms of harmonics.
+
+`

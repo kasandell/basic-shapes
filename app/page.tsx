@@ -10,7 +10,6 @@ import {
 } from '@/utils/supabase/queries';
 import { Chat } from '@/components/ui/Chat/chat';
 import { TooltipProvider } from '@radix-ui/react-tooltip';
-var path = require('path');
 
 export default async function PricingPage() {
   const supabase = createClient();
