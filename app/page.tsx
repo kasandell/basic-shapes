@@ -10,6 +10,7 @@ import {
 } from '@/utils/supabase/queries';
 import { Chat } from '@/components/ui/Chat/chat';
 import { TooltipProvider } from '@radix-ui/react-tooltip';
+import GenerationCounter from '@/components/ui/GenerationCounter/generation-counter';
 
 export default async function PricingPage() {
   const supabase = createClient();

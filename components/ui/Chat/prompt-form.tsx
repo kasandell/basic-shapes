@@ -13,6 +13,7 @@ import { useEnterSubmit } from '@/lib/hooks/use-enter-submit'
 import { useRouter } from 'next/navigation'
 import { ModelTypeDropdown } from './model-type-dropdown'
 import { SynthType } from '@/constants/synth-type'
+import GenerationCounter from '@/components/ui/GenerationCounter/generation-counter';
 
 const placeholders = [
   "A gritty tech house bass like...",

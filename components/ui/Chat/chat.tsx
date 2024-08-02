@@ -6,6 +6,7 @@ import { SynthOutput } from '@/components/ui/Chat/synth-output';
 import run from '@/ai/llm/agent';
 import LoadingDots from '@/components/ui/LoadingDots';
 import guardedRun from '@/ai/llm/guard';
+import GenerationCounter from '@/components/ui/GenerationCounter/generation-counter';
 
 export function Chat() {
   const [input, setInput] = useState("")

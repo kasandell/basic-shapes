@@ -7,12 +7,14 @@ import Logo from '@/components/icons/Logo';
 import { usePathname, useRouter } from 'next/navigation';
 import { getRedirectMethod } from '@/utils/auth-helpers/settings';
 import s from './Navbar.module.css';
+import GenerationCounter from '@/components/ui/GenerationCounter/generation-counter';
 
 interface NavlinksProps {
   user?: any;
+  credits?: number;
 }
 
-export default function Navlinks({ user }: NavlinksProps) {
+export default function Navlinks({ user, credits }: NavlinksProps) {
   const router = getRedirectMethod() === 'client' ? useRouter() : null;
 
   return (
@@ -34,12 +36,17 @@ export default function Navlinks({ user }: NavlinksProps) {
       </div>
       <div className="flex justify-end space-x-8">
         {user ? (
-          <form onSubmit={(e) => handleRequest(e, SignOut, router)}>
-            <input type="hidden" name="pathName" value={usePathname()} />
-            <button type="submit" className={s.link}>
-              Sign out
-            </button>
-          </form>
+          <div className="flex flex-row">
+            {credits ? <GenerationCounter credits={credits}/> : <div></div>}
+            <div className="pl-2">
+              <form onSubmit={(e) => handleRequest(e, SignOut, router)}>
+                <input type="hidden" name="pathName" value={usePathname()} />
+                <button type="submit" className={s.link}>
+                  Sign out
+                </button>
+              </form>
+            </div>
+          </div>
         ) : (
           <Link href="/signin" className={s.link}>
             Sign In
