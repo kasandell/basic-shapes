@@ -10,7 +10,7 @@ import {
 } from '@/utils/supabase/queries';
 import { Chat } from '@/components/ui/Chat/chat';
 import { TooltipProvider } from '@radix-ui/react-tooltip';
-import GenerationCounter from '@/components/ui/GenerationCounter/generation-counter';
+import Homepage from '@/components/ui/Homepage/Homepage';
 
 export default async function PricingPage() {
   const supabase = createClient();
@@ -23,12 +23,8 @@ export default async function PricingPage() {
 
   if (!user) {
     return (
-      <div>
-        <Pricing
-          user={user}
-          products={products ?? []}
-          subscription={subscription}
-        />
+      <div className="h-screen">
+        <Homepage />
       </div>
     )
   }

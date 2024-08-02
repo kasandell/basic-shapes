@@ -24,9 +24,11 @@ export default function Navlinks({ user, credits }: NavlinksProps) {
           <Logo />
         </Link>
         <nav className="ml-6 space-x-2 lg:block">
-          <Link href="/pricing" className={s.link}>
-            Pricing
-          </Link>
+          {user && (
+            <Link href="/pricing" className={s.link}>
+              Pricing
+            </Link>
+          )}
           {user && (
             <Link href="/account" className={s.link}>
               Account
