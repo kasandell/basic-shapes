@@ -24,7 +24,6 @@ export default async function Homepage() {
       <div className="absolute inset-0 z-10">
         <div className="flex flex-col">
           <HomepageContent />
-          <RotatingTextWheel strings={strings} />
         </div>
       </div>
     </div>
