@@ -34,6 +34,11 @@ export default function Navlinks({ user, credits }: NavlinksProps) {
               Account
             </Link>
           )}
+          {user && (
+            <Link href="/generations" className={s.link}>
+              Generations
+            </Link>
+          )}
         </nav>
       </div>
       <div className="flex justify-end space-x-8">

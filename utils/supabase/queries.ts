@@ -1,5 +1,6 @@
 import { SupabaseClient } from '@supabase/supabase-js';
 import { cache } from 'react';
+import Generation from '@/types/generation';
 
 export const getUser = cache(async (supabase: SupabaseClient) => {
   const {
@@ -28,6 +29,28 @@ export const getProducts = cache(async (supabase: SupabaseClient) => {
     .order('unit_amount', { referencedTable: 'prices' });
 
   return products;
+});
+
+export const getGenerationHistory = async (supabase: SupabaseClient) => {
+  const { data: generations, error } = await supabase
+    .from('generation_history')
+    .select('public_id, prompt, output, dt_created')
+    .order('dt_created', {ascending: false})
+
+  const generationsTyped: Generation[] = generations || [];
+  return generationsTyped;
+};
+
+export const getSpecificGeneration= cache(async (supabase: SupabaseClient, id: string) => {
+  const { data: generation, error } = await supabase
+    .from('generation_history')
+    .select('public_id, prompt, output, dt_created')
+    .eq('public_id', id)
+    .single();
+
+  // @ts-ignore
+  const generationTyped: Generation = generation || {};
+  return generationTyped;
 });
 
 export const getUserDetails = cache(async (supabase: SupabaseClient) => {
