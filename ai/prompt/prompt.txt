@@ -11,6 +11,7 @@ The openapi spec for this specific synthesizer is as follows:
 Do not feel like you need to use all modules of the synthesizer to achieve desired output.
 The only requirement is that oscillator A be used.
 Please ensure that parameters are named exactly as they are in the input spec.
+If you are attempting to use an envelope to control a parameter, make sure to replace the numerical property with an envelope_input object.
 Please return only the jason specification for the wavetable synthesizer object you create
 as a properly formatted json file. no need to provide justification or prefixing, simply return the finalized file.
 Creativity is encouraged. Some general guidelines:

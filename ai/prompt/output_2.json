@@ -1,0 +1,104 @@
+{
+  "osc_a": {
+    "shape": "SAW",
+    "unison": {
+      "value": 2
+    },
+    "detune": {
+      "value": 0.2
+    },
+    "blend": {
+      "value": 80
+    },
+    "phase": {
+      "value": 0
+    },
+    "rand": {
+      "value": 10
+    },
+    "pan": {
+      "value": 0
+    },
+    "level": {
+      "value": 80
+    }
+  },
+  "osc_b": {
+    "shape": "TRIANGLE",
+    "unison": {
+      "value": 1
+    },
+    "detune": {
+      "value": 0
+    },
+    "blend": {
+      "value": 100
+    },
+    "phase": {
+      "value": 90
+    },
+    "rand": {
+      "value": 0
+    },
+    "pan": {
+      "value": 0
+    },
+    "level": {
+      "value": 40
+    }
+  },
+  "sub": {
+    "shape": "SINE",
+    "direct_out": false,
+    "pan": {
+      "value": 0
+    },
+    "level": {
+      "value": 30
+    },
+    "octave": {
+      "value": -1
+    }
+  },
+  "noise": null,
+  "filter": {
+    "filter_osc_a": true,
+    "filter_osc_b": true,
+    "filter_noise": false,
+    "filter_sub": true,
+    "cutoff": {
+      "value": 440,
+      "env_mod": {
+        "envelope": "ENV_2",
+        "amount": 70
+      }
+    },
+    "resonance": {
+      "value": 40
+    },
+    "pan": {
+      "value": 0
+    },
+    "drive": {
+      "value": 20
+    },
+    "mix": {
+      "value": 100
+    }
+  },
+  "env_1": {
+    "attack": 5,
+    "hold": 0,
+    "decay": 200,
+    "sustain": 90,
+    "release": 100
+  },
+  "env_2": {
+    "attack": 0.5,
+    "hold": 0,
+    "decay": 300,
+    "sustain": 10,
+    "release": 150
+  },
+  "env_3": null
+}

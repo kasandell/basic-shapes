@@ -19,6 +19,18 @@ export const SERUM_SPEC =
         filter:
           $ref: "#/components/schemas/filter"
           nullable: true
+        env_1:
+          $ref: "#/components/schemas/envelope"
+          nullable: false
+          description: Envelope 1. this specific envelope translates how a keypress affects the final output sound of the synth (plucky, sustained, etc)
+        env_2:
+          description: an arbitrary envelope that can be set if it is to be linked with other synth controls
+          $ref: "#/components/schemas/envelope"
+          nullable: true
+        env_3:
+          description: an arbitrary envelope that can be set if it is to be linked with other synth controls
+          $ref: "#/components/schemas/envelope"
+          nullable: true
 
     oscillator:
       params:
@@ -31,32 +43,55 @@ export const SERUM_SPEC =
           $ref: "#/components/schemas/oscillator_shape"
         unison:
           description: the number of unique voices to use with this oscillator (plays the waveform on several channels)
-          type: number
-          format: integer
-          min: 1
-          max: 16
-          default: 1
+          $ref: "#/components/schemas/controllable_value"
+          params:
+            value:
+              type: number
+              format: integer
+              min: 1
+              max: 16
+              default: 1
+
+
         detune:
           description: how different the unique voices of unison should be from eachother (more detune makes a more full sound)
-          type: number
-          format: float
-          min: 0
-          max: 1
-          default: 0.5
+          $ref: "#/components/schemas/controllable_value"
+          params:
+            value:
+              type: number
+              format: float
+              min: 0
+              max: 1
+              default: 0.5
         blend:
+          $ref: "#/components/schemas/controllable_value"
           description: how much the voices should be blended together
-          $ref: "#/components/schemas/positive_percentage"
+          params:
+            value:
+              $ref: "#/components/schemas/positive_percentage"
         phase:
-          $ref: "#/components/schemas/phase"
+          $ref: "#/components/schemas/controllable_value"
+          params:
+            value:
+              $ref: "#/components/schemas/phase"
         rand:
+          $ref: "#/components/schemas/controllable_value"
           description: the randomization of where to start the phase value
-          $ref: "#/components/schemas/positive_percentage"
+          params:
+            value:
+              $ref: "#/components/schemas/positive_percentage"
         # figure out how to represent wt position
         pan:
-          $ref: "#/components/schemas/pan"
+          $ref: "#/components/schemas/controllable_value"
+          params:
+            value:
+              $ref: "#/components/schemas/pan"
         level:
+          $ref: "#/components/schemas/controllable_value"
           description: the output level of this oscillator
-          $ref: "#/components/schemas/positive_percentage"
+          params:
+            value:
+              $ref: "#/components/schemas/positive_percentage"
     sub:
       params:
         on:
@@ -70,15 +105,26 @@ export const SERUM_SPEC =
           description: whether to send the sub out without applying the filter or any additional effects
           $ref: "#/components/schemas/on_off"
         pan:
-          $ref: "#/components/schemas/pan"
+          $ref: "#/components/schemas/controllable_value"
+          params:
+            value:
+              $ref: "#/components/schemas/pan"
         level:
+          $ref: "#/components/schemas/controllable_value"
           description: the output level of this subwoofer
-          $ref: "#/components/schemas/positive_percentage"
+          params:
+            value:
+              $ref: "#/components/schemas/positive_percentage"
         octave:
+          $ref: "#/components/schemas/controllable_value"
           description: the octave to play the subwoofer at relative to the triggered note
-          min: -4
-          max: 4
-          default: 0
+          params:
+            value:
+              type: number
+              format: integer
+              min: -4
+              max: 4
+              default: 0
 
     noise:
       params:
@@ -98,23 +144,38 @@ export const SERUM_SPEC =
         phase:
           # todo: why is this phase not in degrees
           description: the phase of the noise file to start playing at
-          type: integer
-          min: 0
-          max: 100
-          default: 0
+          $ref: "#/components/schemas/controllable_value"
+          params:
+            value:
+              type: integer
+              min: 0
+              max: 100
+              default: 0
         rand:
+          $ref: "#/components/schemas/controllable_value"
           description: the randomization of the start of the audio from the noise file
-          $ref: "#/components/schemas/positive_percentage"
+          params:
+            value:
+              $ref: "#/components/schemas/positive_percentage"
         pitch:
+          $ref: "#/components/schemas/controllable_value"
           description: how much to modify the pitch of the noise file
-          $ref: "#/components/schemas/positive_percentage"
-          default: 50
+          params:
+            value:
+              $ref: "#/components/schemas/positive_percentage"
+              default: 50
         pan:
-          $ref: "#/components/schemas/pan"
+          $ref: "#/components/schemas/controllable_value"
+          params:
+            value:
+              $ref: "#/components/schemas/pan"
         level:
+          $ref: "#/components/schemas/controllable_value"
           description: the sound level of this noise
-          $ref: "#/components/schemas/positive_percentage"
-          default: 25
+          params:
+            value:
+              $ref: "#/components/schemas/positive_percentage"
+              default: 25
 
     filter:
       params:
@@ -140,52 +201,99 @@ export const SERUM_SPEC =
           $ref: "#/components/schemas/on_off"
           default: true
         cutoff:
+          $ref: "#/components/schemas/controllable_value"
           description: the cutoff frequency to apply the filter at
-          $ref: "#/components/schema/frequency"
-          default: 440
+          params:
+            value:
+              $ref: "#/components/schema/frequency"
+              default: 440
         resonance:
+          $ref: "#/components/schemas/controllable_value"
           description: the amount of resonance/feedback from the filter circuit
-          $ref: "#/components/schemas/positive_percentage"
-          default: 10
+          params:
+            value:
+              $ref: "#/components/schemas/positive_percentage"
+              default: 10
         pan:
-          $ref: "#/components/schemas/pan"
-          default: 0
+          $ref: "#/components/schemas/controllable_value"
+          params:
+            value:
+              $ref: "#/components/schemas/pan"
+              default: 0
         drive:
+          $ref: "#/components/schemas/controllable_value"
           description: the amount of gain to apply to the output
-          $ref: "#/components/schemas/positive_percentage"
-          default: 0
+          params:
+            value:
+              $ref: "#/components/schemas/positive_percentage"
+              default: 0
         #fat:
         #  description:
         #  $ref: "#/components/schemas/positive_percentage"
         #  default: 0
         mix:
+          $ref: "#/components/schemas/controllable_value"
           description: how wet the sound should be (how much of the filter should be applied over the input)
-          $ref: "#/components/schemas/positive_percentage"
-          default: 100
+          params:
+            value:
+              $ref: "#/components/schemas/positive_percentage"
+              default: 100
 
     envelope:
+      description: an envelope function, which is triggered on every note input to the synth. can be used to control other synth parameters dynamically
       params:
         attack:
           description: The time until the envelope reaches full value
           $ref: "#/components/schemas/time_ms"
+          default: 0.5
         hold:
           description: The time to hold this envelope
           $ref: "#/components/schemas/time_ms"
+          default: 0.0
         decay:
           description: The time until the envelope reaches its sustain value
           $ref: "#/components/schemas/time_ms"
+          default: 1000 # 1 second
         sustain:
           description: The relative decibel amount to sustain at
-          $ref: "#/components/schemas/relative_decibel"
+          $ref: "#/components/schemas/positive_percentage"
+          # TODO: this is only relative decibel on env 1, the rest are percentages
+          default: 100
         release:
           description: The time until the envelope is fully decayed to 0 after release
           $ref: "#/components/schemas/time_ms"
+          default: 15
+
+    envelope_input:
+      description: a modulation for a given control based on an envelope. envelope range represents how much of the input control the envelope takes up
+      params:
+        envelope:
+          description: which envelope on the synth to map to this parameter
+          type: string
+          enum:
+            - ENV_1
+            - ENV_2
+            - ENV_3
+        amount:
+          description: the percentage of the input range to use. negative percentage will trigger the envelope backwards through input space. the envelope will move through the input space until it reaches the static value defined for the given control
+          $ref: "#/components/schemas/positive_negative_percentage"
+
+    controllable_value:
+      description: a controllable value that has a set value, and a possible modulation through an envelope. inhereting objects will override the value and description for what they control
+      type: object
+      params:
+        value:
+          type: number
+        env_mod:
+          $ref: "#/components/schemas/envelope_input"
+          nullable: true
 
     positive_percentage:
       description: a percentage value
       type: integer
       min: 0
       max: 100
+
     positive_negative_percentage:
       description: a percentage value that can be positive or negative (negative inverts the effect)
       type: integer
@@ -202,9 +310,9 @@ export const SERUM_SPEC =
       min: 8
       max: 22090
     time_ms:
+      description: a time value in milliseconds
       type: number
       format: float
-      description: a time value in milliseconds
       min: 0
       max: 32000
     phase:
@@ -264,5 +372,4 @@ export const SERUM_SPEC =
         SQUARE: make "beepy" and "boopy" computery noises but generally lack fuzz like the triangle. Squares are a step away from smoothness and more toward buzziness. Square waveforms drone at low frequencies, and by the nature of their upper and lower envelopes are the loudest waveform.
         PULSE: have a slight tinny quality at the higher frequencies. At lower frequencies, they buzz and drone. They are like square waves, except that the balance of staying on one vertical half vs staying on the other vertical half can be uneven.
         SAW: buzziest sounding of them all, sounding even harsher than a square wave, and that’s because it’s the richest in terms of harmonics.
-
 `

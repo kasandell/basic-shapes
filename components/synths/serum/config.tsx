@@ -1,30 +1,44 @@
+export interface ConfigurableValue {
+  value: number;
+  envMod: EnvelopeModulation | null;
+}
+
+export enum Envelope {
+  ENV_1 = "ENV_1",
+  ENV_2 = "ENV_2",
+  ENV_ = "ENV_3"
+}
+export interface EnvelopeModulation {
+  envelope: Envelope,
+  amount: number;
+}
 export interface OscillatorConfig {
   shape: string;
-  unison: number; // how to do min maxing
-  detune: number;
-  blend: number;
-  phase: number;
-  rand: number;
-  pan: number;
-  level: number;
+  unison: ConfigurableValue;
+  detune: ConfigurableValue;
+  blend: ConfigurableValue;
+  phase: ConfigurableValue;
+  rand: ConfigurableValue;
+  pan: ConfigurableValue;
+  level: ConfigurableValue;
 }
 
 export interface SubConfig {
   shape: string;
   directOut: boolean;
-  pan: number;
-  level: number;
-  octave: number;
+  pan: ConfigurableValue;
+  level: ConfigurableValue;
+  octave: ConfigurableValue;
 }
 
 export interface NoiseConfig {
   directOut: boolean;
   keyMap: boolean;
-  phase: number;
-  rand: number;
-  pitch: number;
-  pan: number;
-  level: number;
+  phase: ConfigurableValue;
+  rand: ConfigurableValue;
+  pitch: ConfigurableValue;
+  pan: ConfigurableValue;
+  level: ConfigurableValue;
 }
 
 export interface FilterConfig {
@@ -32,11 +46,19 @@ export interface FilterConfig {
   filterOscB: boolean;
   filterNoise: boolean;
   filterSub: boolean;
-  cutoff: number;
-  resonance: number;
-  pan: number;
-  drive: number;
-  mix: number;
+  cutoff: ConfigurableValue;
+  resonance: ConfigurableValue;
+  pan: ConfigurableValue;
+  drive: ConfigurableValue;
+  mix: ConfigurableValue;
+}
+
+export interface EnvelopeConfig {
+  attack: number;
+  hold: number;
+  decay: number;
+  sustain: number;
+  release: number;
 }
 
 export interface SerumConfig {
@@ -45,4 +67,7 @@ export interface SerumConfig {
   noise: NoiseConfig | null;
   sub: SubConfig | null;
   filter: FilterConfig | null;
+  env1: EnvelopeConfig;
+  env2: EnvelopeConfig | null;
+  env3: EnvelopeConfig | null;
 }
