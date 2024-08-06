@@ -110,6 +110,31 @@ const updateGenerationCredits = async (user: SupabaseUser, count: number, expiry
   console.log(`Credits update: ${user.id}`);
 };
 
+const updateGenerationCreditsByUserId = async (user_id: string, count: number, expiry: Date | undefined) => {
+  var generationCount;
+  if (expiry) {
+    generationCount = {
+      user_id: user_id,
+      count: count,
+      expires_on: expiry.toISOString()
+    };
+
+  } else {
+    generationCount = {
+      user_id: user_id,
+      count: count,
+    };
+  }
+
+  const { error: upsertError } = await supabaseAdmin
+    .from('generation_credits')
+    .update(generationCount)
+    .eq('user_id', user_id);
+  if (upsertError)
+    throw new Error(`Credit update failed: ${upsertError.message}`);
+  console.log(`Credits update: ${user_id}`);
+};
+
 const insertGenerationHistory = async (user: SupabaseUser, prompt: string, output: Json | undefined) => {
   const row = {
     user_id: user.id,
@@ -318,6 +343,37 @@ const copyBillingDetailsToCustomer = async (
   if (updateError) throw new Error(`Customer update failed: ${updateError.message}`);
 };
 
+const handleSubscriptionUpdate = async (
+  subscription: Stripe.Subscription
+) => {
+  let expiryDate = toDateTime(
+      subscription.current_period_end
+    );
+  console.log(subscription);
+  // do not update credits if we are cancelling
+  if (subscription.cancel_at) {
+    return
+  }
+  // @ts-ignore
+  const product = await stripe.products.retrieve(subscription.plan.product as string);
+
+  let generationAmount = Number(product.metadata['generations'])
+
+  const { data: customerData, error: noCustomerError } = await supabaseAdmin
+    .from('customers')
+    .select('id')
+    .eq('stripe_customer_id', subscription.customer as string)
+    .single();
+
+  if (noCustomerError)
+    throw new Error(`Customer lookup failed: ${noCustomerError.message}`);
+
+  const { id: uuid } = customerData!;
+
+  // TODO: this might throw from row level guards
+  await updateGenerationCreditsByUserId(uuid, generationAmount, expiryDate);
+}
+
 const manageSubscriptionStatusChange = async (
   subscriptionId: string,
   customerId: string,
@@ -405,5 +461,6 @@ export {
   deleteProductRecord,
   deletePriceRecord,
   createOrRetrieveCustomer,
+  handleSubscriptionUpdate,
   manageSubscriptionStatusChange
 };

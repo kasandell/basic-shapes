@@ -5,7 +5,7 @@ import {
   upsertPriceRecord,
   manageSubscriptionStatusChange,
   deleteProductRecord,
-  deletePriceRecord
+  deletePriceRecord, handleSubscriptionUpdate
 } from '@/utils/supabase/admin';
 
 const relevantEvents = new Set([
@@ -63,6 +63,12 @@ export async function POST(req: Request) {
             subscription.customer as string,
             event.type === 'customer.subscription.created'
           );
+          if (event.type == 'customer.subscription.updated') {
+            // update credits
+            await handleSubscriptionUpdate(
+              subscription
+            )
+          }
           break;
         case 'checkout.session.completed':
           const checkoutSession = event.data.object as Stripe.Checkout.Session;

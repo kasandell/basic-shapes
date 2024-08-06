@@ -1,12 +1,12 @@
 'use client'
-import { createClient } from '@/utils/supabase/server';
-import { getGenerationCredits } from '@/utils/supabase/queries';
+import { CoinVertical } from '@phosphor-icons/react';
 
 export default function GenerationCounter({credits}: {credits: number}) {
 
   return (
-    <div  className="flex flex-col justify-center items-center">
-      <p>{credits} credits</p>
+    <div  className="flex flex-row justify-center items-center">
+      {credits}
+      <CoinVertical size={16} />
     </div>
   )
 }
