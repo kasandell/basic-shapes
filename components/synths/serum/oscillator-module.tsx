@@ -3,6 +3,7 @@ import Knob from './knob';
 import { OscillatorConfig } from '@/components/synths/serum/config';
 import DisableableComponent from '@/components/ui/DisableableComponent/disableable-component';
 import WaveformForName from '@/components/synths/common/waveform-for-name';
+import NumericalWindow from '@/components/synths/serum/numerical-window';
 
 export interface OscillatorModuleProps {
   title: string;
@@ -22,10 +23,8 @@ const OscillatorModule: React.FC<OscillatorModuleProps> = ({ title, config}: Osc
         </div>
       </div>
       <div className="flex justify-between mb-2">
-        <span className="text-gray-400 text-xs">OCT 0</span>
-        <span className="text-gray-400 text-xs">SEMI 0</span>
-        <span className="text-gray-400 text-xs">FINE 0</span>
-        <span className="text-blue-400 text-xs">+</span>
+        <NumericalWindow label={"CRS"} value={config?.coarse ?? 0} />
+        <NumericalWindow label={"FINE"} value={config?.fine ?? 0} />
       </div>
       <div className="w-full h-32 bg-gray-700 mb-2">
         <WaveformForName name={config?.shape ?? ""} />

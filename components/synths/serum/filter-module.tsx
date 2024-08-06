@@ -16,13 +16,13 @@ const FilterModule: React.FC<FilterProps> = ({config}: FilterProps) => (
     <div className="flex justify-between mb-2">
       <span className="text-gray-400">FILTER</span>
       <div className="flex">
-        <span className="text-gray-400 mr-2">MG Low 12</span>
+        <span className="text-gray-400 mr-2">MG {config?.shape !== undefined && config?.shape.includes('HIGH') ? 'HIGH' : 'LOW'} 24</span>
         <button className="bg-gray-700 px-1">{'<'}</button>
         <button className="bg-gray-700 px-1 ml-1">{'>'}</button>
       </div>
     </div>
     <div className="w-full h-32 bg-gray-700 mb-2">
-      <LoPass className={"w-full h-full"}/>
+      {config?.shape !== undefined && config?.shape.includes('HIGH') ? <HiPass className={"w-full h-full"}/>: <LoPass className={"w-full h-full"} />}
     </div>
     <div className="flex justify-between mb-2">
       <Toggle label="A" isOn={config?.filterOscA ?? false} />

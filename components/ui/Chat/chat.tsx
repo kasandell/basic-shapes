@@ -35,9 +35,9 @@ export function Chat() {
   return (
     <div className="">
       <PromptForm input={input} setInput={setInput} synth={synth} setSynth={setSynth} onSubmit={onSubmit}/>
-      { isGenerating ? <LoadingDots />: <div></div>}
-      { didError ? <div>Something went wrong</div> : <div></div>}
-      { output ? output : <div></div>}
+      { isGenerating ? <div className="py-8 w-full h-full flex items-center justify-center"><LoadingDots /></div>: <div></div>}
+      { didError ? <div className="py-8 w-full h-full flex items-center justify-center">Something went wrong</div> : <div></div>}
+      { output ? <div className="py-8">{output}</div>: <div></div>}
     </div>
   )
 

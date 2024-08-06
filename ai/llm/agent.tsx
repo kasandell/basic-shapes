@@ -50,7 +50,7 @@ async function loadSpecFile(): Promise<string> {
 async function callModel(prompt: string): Promise<string> {
   //const output =  await runAnthropic(prompt);
   //console.log(output);
-  //return await fs.readFile(process.cwd() + '/ai/prompt/output_2.json', 'utf8')
+  //return await fs.readFile(process.cwd() + '/ai/prompt/output_4.json', 'utf8')
   return await runAnthropic(prompt);
 }
 

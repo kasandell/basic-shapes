@@ -21,6 +21,8 @@ export interface OscillatorConfig {
   rand: ConfigurableValue;
   pan: ConfigurableValue;
   level: ConfigurableValue;
+  coarse: ConfigurableValue;
+  fine: ConfigurableValue;
 }
 
 export interface SubConfig {
@@ -42,6 +44,7 @@ export interface NoiseConfig {
 }
 
 export interface FilterConfig {
+  shape: string;
   filterOscA: boolean;
   filterOscB: boolean;
   filterNoise: boolean;
