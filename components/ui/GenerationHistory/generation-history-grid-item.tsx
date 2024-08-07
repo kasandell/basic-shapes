@@ -1,6 +1,6 @@
 import Generation from '@/types/generation';
-import OscillatingWaveform from '@/components/ui/OscillatingWaveform/oscillating-waveform';
 import Link from 'next/link';
+import { Equalizer } from '@phosphor-icons/react/dist/ssr/Equalizer'
 
 export default async function GenerationHistoryGridItem({generation}: {generation: Generation}) {
 
@@ -10,7 +10,7 @@ export default async function GenerationHistoryGridItem({generation}: {generatio
     <Link href={`/generations/${generation.public_id}`}>
     <div className="w-full h-full border border-zinc-600 rounded-lg shadow-lg flex flex-col items-center justify-center">
       <p>{generation.prompt}</p>
-      <OscillatingWaveform />
+      <Equalizer size={64} />
       <p>{formattedDate}</p>
     </div>
     </Link>
