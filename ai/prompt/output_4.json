@@ -56,7 +56,11 @@
       "value": -12
     },
     "fine": {
-      "value": 0
+      "value": 0,
+      "lfo_mod": {
+        "lfo": "LFO_1",
+        "amount": 70
+      }
     }
   },
   "sub": {
@@ -114,5 +118,12 @@
     "sustain": 0,
     "release": 50
   },
-  "env_3": null
+  "env_3": null,
+  "lfo_1": {
+    "mode": "TRIG",
+    "rate": "1_8"
+  },
+  "lfo_2": null,
+  "lfo_3": null,
+  "lfo_4": null
 }

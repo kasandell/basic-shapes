@@ -2,7 +2,7 @@ export const SERUM_SPEC =
 `components:
   schemas:
     synth:
-      description: the wavetable synth object. note that nulling out any parameter is equivalent to turning it off. the only required param is oscillator a
+      description: the wavetable synth object. note that nulling out any parameter is equivalent to turning it off. the only required param is osc_a
       params:
         osc_a:
           $ref: "#/components/schemas/oscillator"
@@ -30,6 +30,22 @@ export const SERUM_SPEC =
         env_3:
           description: an arbitrary envelope that can be set if it is to be linked with other synth controls
           $ref: "#/components/schemas/envelope"
+          nullable: true
+        lfo_1:
+          description: an arbitrary lfo that can be set if it is to be linked with other synth controls
+          $ref: "#/components/schemas/lfo"
+          nullable: true
+        lfo_2:
+          description: an arbitrary lfo that can be set if it is to be linked with other synth controls
+          $ref: "#/components/schemas/lfo"
+          nullable: true
+        lfo_3:
+          description: an arbitrary lfo that can be set if it is to be linked with other synth controls
+          $ref: "#/components/schemas/lfo"
+          nullable: true
+        lfo_4:
+          description: an arbitrary lfo that can be set if it is to be linked with other synth controls
+          $ref: "#/components/schemas/lfo"
           nullable: true
     oscillator:
       params:
@@ -255,6 +271,35 @@ export const SERUM_SPEC =
           description: The time until the envelope is fully decayed to 0 after release
           $ref: "#/components/schemas/time_ms"
           default: 15
+    lfo:
+      description: a low frequency oscillating sine wave, whose value can be used to control other synth parameters dynamically
+      params:
+        rate:
+          $ref: "#/components/schemas/rate"
+        mode:
+          description: the mode of the LFO
+          type: string
+          default: TRIG
+          enum:
+            - OFF
+            - ENV
+            - TRIG
+          x-enumDescriptions:
+            OFF - the lfo oscillates continuously forever, regardless of notes triggering
+            ENV - the lfo oscillates once when a new note is triggered, and acts as an envelope
+            TRIG - the lfo restarts every time a note is triggered, but oscillates continuously until the note is finished
+    lfo_input:
+      description: a modulation for a given control based on an LFO. LFO represents how much of the input control the lfo takes up
+      params:
+        lfo:
+          description: which lfo on the synth to map to this parameter
+          type: string
+          enum:
+            - LFO_1
+            - LFO_2
+        amount:
+          description: the percentage of the input range to use. negative percentage will trigger the lfo backwards through input space. the lfo will move through the input space until it reaches the static value defined for the given control
+          $ref: "#/components/schemas/positive_negative_percentage"
     envelope_input:
       description: a modulation for a given control based on an envelope. envelope range represents how much of the input control the envelope takes up
       params:
@@ -269,13 +314,16 @@ export const SERUM_SPEC =
           description: the percentage of the input range to use. negative percentage will trigger the envelope backwards through input space. the envelope will move through the input space until it reaches the static value defined for the given control
           $ref: "#/components/schemas/positive_negative_percentage"
     controllable_value:
-      description: a controllable value that has a set value, and a possible modulation through an envelope. inhereting objects will override the value and description for what they control
+      description: a controllable value that has a set value, and a possible modulation through an envelope OR low frequency oscillator. DO NOT SET BOTH. inhereting objects will override the value and description for what they control
       type: object
       params:
         value:
           type: number
         env_mod:
           $ref: "#/components/schemas/envelope_input"
+          nullable: true
+        lfo_mod:
+          $ref: "#/components/schemas/lfo_input"
           nullable: true
     on_off:
       description: a boolean toggle representing if an element is on or off
@@ -334,6 +382,39 @@ export const SERUM_SPEC =
       min: -50
       max: 50
       default: 0
+    rate:
+      description: a rate at which something occurs, in terms of musical timing
+      type: string
+      enum:
+        - 32_BAR
+        - 16_BAR
+        - 8_BAR
+        - 4_BAR
+        - 2_BAR
+        - 1_BAR
+        - 1_2
+        - 1_4
+        - 1_8
+        - 1_16
+        - 1_32
+        - 1_64
+        - 1_128
+        - 1_256
+      x-enumDescriptions:
+        32_BAR - oscillates one cycle every 32 bars
+        16_BAR - oscillates one cycle every 16 bars
+        8_BAR - oscillates one cycle every 8 bars
+        4_BAR - oscillates one cycle every 4 bars
+        2_BAR - oscillates one cycle every 2 bars
+        1_BAR - oscillates one cycle every 1 bar
+        1_2 - half note oscillation
+        1_4 - quarter note oscillation
+        1_8 - eighth note oscillation
+        1_16 - sixteenth note oscillation
+        1_32 - 1/32 note oscillation
+        1_64 - 1/64 note oscillation
+        1_128 - 1/128 note oscillation
+        1_256 - 1/256 note oscillation
     sub_shape:
       description: the shape of the underlying sub wave
       type: string
@@ -370,9 +451,9 @@ export const SERUM_SPEC =
       description: the shape of the filter cutoff
       type: string
       enum:
-        - MG_LOW_24
-        - MG_HIGH_24
+        - LOW
+        - HIGH
       x-enumDescriptions:
-        MG_LOW_24: a low pass filter to cut out high end frequencies
-        MG_HIGH_24: a high pass filter to cut out low end frequencies
-`
+        LOW: a low pass filter to cut out high end frequencies
+        HIGH: a high pass filter to cut out low end frequencies
+ `

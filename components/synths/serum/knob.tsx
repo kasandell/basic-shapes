@@ -21,16 +21,18 @@ const Knob: React.FC<KnobProps> = ({ label, value = 0, min = 0, max = 100}) => {
   const circumference = 2 * Math.PI * radius;
   const knobStaticValue: number = isNumber(value) ? value as number: (value as ConfigurableValue).value;
   const env = !isNumber(value) ? (value as ConfigurableValue).envMod ?? null : null;
+  const lfo = !isNumber(value) ? (value as ConfigurableValue).lfoMod ?? null : null;
   const partialCircumference = circumference * 270 / 360; // knob only uses 3/4 available space
 
   // should knobs be logarithmic?
   var offset = circumference;
-  if (env) {
+  const mod_amount = env ? env.amount : lfo ? lfo.amount : null;
+  if (mod_amount) {
     const range = Math.abs(max - min);
     const pctThrough = (Math.abs(knobStaticValue) / range);
-    const scaledAmount = env.amount / 100;
+    const scaledAmount = mod_amount / 100;
     var amtBlueLine = 0;
-    if (env.amount < 0) {
+    if (mod_amount < 0) {
       var maxAngle = Math.min(pctThrough, -scaledAmount);
       amtBlueLine = partialCircumference * maxAngle;
       offset += amtBlueLine;
@@ -103,7 +105,8 @@ const Knob: React.FC<KnobProps> = ({ label, value = 0, min = 0, max = 100}) => {
           {knobStaticValue}
         </text>
       </svg>
-      {env ? <span className="text-xs text-gray-400 mt-1">{env.envelope} &#8594; {env.amount}</span> : <div />}
+      {env ? <span className="text-xs font-bold text-gray-400 mt-1">{env.envelope} &#8594; {env.amount}</span> : <div />}
+      {lfo ? <span className="text-xs font-bold text-gray-400 mt-1">{lfo.lfo} &#8594; {lfo.amount}</span> : <div />}
       <span className="text-xs text-gray-400 mt-1">{label}</span>
     </div>
   );

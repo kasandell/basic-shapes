@@ -5,6 +5,7 @@ import OscillatorModule from './oscillator-module';
 import FilterModule from './filter-module';
 import { SerumConfig } from '@/components/synths/serum/config';
 import EnvelopeModule from '@/components/synths/serum/envelope-module';
+import LFOModule from '@/components/synths/serum/lfo-module';
 
 type SerumProps = {
   config: SerumConfig
@@ -14,21 +15,27 @@ const SerumInterface: React.FC<SerumProps> = ({config}: SerumProps) => (
     <div className="flex flex-col">
       <div className="flex flex-row py-2">
         <div className="w-1/4 pr-2">
-          <SubModule config={config.sub ?? null}/>
-          <NoiseModule config={config.noise ?? null}/>
+          <SubModule config={config.sub ?? null} />
+          <NoiseModule config={config.noise ?? null} />
         </div>
-        <div className="flex flex-row w-1/2 px-2 mx-2 justify-between">
-          <OscillatorModule title="Osc A" config={config.oscA}/>
-          <OscillatorModule title="Osc B" config={config.oscB ?? null}/>
+        <div className="flex flex-row w-1/2 px-2 mx-2 items-center justify-evenly">
+          <OscillatorModule title="Osc A" config={config.oscA} />
+          <OscillatorModule title="Osc B" config={config.oscB ?? null} />
         </div>
         <div className="w-1/4 pl-2">
-          <FilterModule config={config.filter ?? null}/>
+          <FilterModule config={config.filter ?? null} />
         </div>
       </div>
-      <div className={"flex flex-row items-center justify-between"}>
+      <div className="flex flex-row items-center justify-evenly py-2">
         <EnvelopeModule title="Env 1" config={config.env1} />
         <EnvelopeModule title="Env 2" config={config.env2 ?? null} />
         <EnvelopeModule title="Env 3" config={config.env3 ?? null} />
+      </div>
+      <div className="flex flex-row items-center justify-evenly py-2 space-x-2">
+        <LFOModule title="Lfo 1" config={config.lfo1 ?? null} />
+        <LFOModule title="Lfo 2" config={config.lfo2 ?? null} />
+        <LFOModule title="Lfo 3" config={config.lfo3 ?? null} />
+        <LFOModule title="Lfo 4" config={config.lfo4 ?? null} />
       </div>
     </div>
   </div>
