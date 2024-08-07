@@ -7,6 +7,7 @@ import run from '@/ai/llm/agent';
 import LoadingDots from '@/components/ui/LoadingDots';
 import guardedRun from '@/ai/llm/guard';
 import GenerationCounter from '@/components/ui/GenerationCounter/generation-counter';
+import OscillatingWaveformAlwaysOn from '@/components/ui/OscillatingWaveform/oscillating-waveform-always-on';
 
 export function Chat() {
   const [input, setInput] = useState("")
@@ -35,7 +36,7 @@ export function Chat() {
   return (
     <div className="">
       <PromptForm input={input} setInput={setInput} synth={synth} setSynth={setSynth} onSubmit={onSubmit}/>
-      { isGenerating ? <div className="py-8 w-full h-full flex items-center justify-center"><LoadingDots /></div>: <div></div>}
+      { isGenerating ? <div className="py-8 w-full h-full flex items-center justify-center"><OscillatingWaveformAlwaysOn /></div>: <div></div>}
       { didError ? <div className="py-8 w-full h-full flex items-center justify-center">Something went wrong</div> : <div></div>}
       { output ? <div className="py-8">{output}</div>: <div></div>}
     </div>
