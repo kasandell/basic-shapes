@@ -105,11 +105,76 @@ function mapLFO(config: LFOConfig, vital: VitalConfig, vital_translated_dest: nu
   ])
 
 
+  var rate = 0.0;
   // TODO: why must it be get here?
+  switch (config.rate) {
+    case '32_BAR':
+      // @ts-ignore
+      rate = 1.0;
+      break;
+    case  '16_BAR':
+      rate = 2.0;
+      break;
+    case  '8_BAR':
+      rate = 3.0;
+      break;
+    case  '4_BAR':
+      rate = 4.0;
+      break;
+    case  '2_BAR':
+      rate = 5.0;
+      break;
+    case  '1_BAR':
+      rate = 6.0;
+      break;
+    case  '1_2':
+      rate = 7.0;
+      break;
+    case  '1_4':
+      rate = 8.0;
+      break;
+    case  '1_8':
+      rate = 9.0;
+      break;
+    case  '1_16':
+      rate = 10.0;
+      break;
+    case  '1_32':
+      rate = 11.0;
+      break;
+    case  '1_64':
+      rate = 12.0;
+      break;
+    case  '1_128':
+      // 128 and 256 don't exist in vital
+      rate = 12.0;
+      break;
+    case  '1_256':
+      rate = 12.0;
+      break;
+    default:
+      rate = 0.0;
+      break;
+  }
   // @ts-ignore
-  vital.settings[mapping.get('rate').name] = 7.0;
+  vital.settings[mapping.get('rate').name] = rate;
+  var mode = 0.0;
+  switch (config.mode) {
+    case 'OFF':
+      mode = 1.0;
+      break;
+    case 'ENV':
+      mode = 2.0;
+      break;
+    case 'TRIG':
+      mode = 0.0;
+      break;
+    default:
+      mode = 0.0;
+      break;
+  }
   // @ts-ignore
-  vital.settings[mapping.get('mode').name] = 1.0;
+  vital.settings[mapping.get('mode').name] = mode;
   // map these numerically
   return [vital, []]
 }
