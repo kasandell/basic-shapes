@@ -121,7 +121,8 @@
   "env_3": null,
   "lfo_1": {
     "mode": "TRIG",
-    "rate": "1_8"
+    "rate": "1_8",
+    "shape": "SQUARE"
   },
   "lfo_2": null,
   "lfo_3": null,

@@ -8,6 +8,7 @@ import {
 import { LfoSettings, ModulationSettings, VitalConfig, VitalSettings } from '@/components/synths/vital/config';
 import { BASIC_VITAL_CONFIG } from '@/utils/synth/basic-vital';
 import { cache } from 'react';
+import { SINE_LFO, TRIANGLE_LFO, SQUARE_LFO, SAW_DOWN_LFO, SAW_UP_LFO } from '@/utils/synth/lfos';
 
 // TODO: is caching a good idea here? on one hand we don't have to recreate the file every time, on the other hand its 300kb
 export const translateSerumToVital = /*cache(*/(config: SerumConfig) => {
@@ -175,6 +176,27 @@ function mapLFO(config: LFOConfig, vital: VitalConfig, vital_translated_dest: nu
   }
   // @ts-ignore
   vital.settings[mapping.get('mode').name] = mode;
+
+  var shape: LfoSettings = TRIANGLE_LFO;
+  switch (config.shape) {
+    case 'TRIANGLE':
+      shape = TRIANGLE_LFO;
+      break;
+    case 'SINE':
+      shape = SINE_LFO;
+      break;
+    case 'SQUARE':
+      shape = SQUARE_LFO;
+      break;
+    case 'SAW_UP':
+      shape = SAW_UP_LFO;
+      break;
+    case 'SAW_DOWN':
+      shape = SAW_DOWN_LFO;
+      break;
+
+  }
+  vital.settings.lfos[vital_translated_dest - 1] = shape;
   // map these numerically
   return [vital, []]
 }

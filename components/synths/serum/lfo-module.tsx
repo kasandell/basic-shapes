@@ -29,7 +29,7 @@ const LFOModule: React.FC<LFOProps> = ({title, config}: LFOProps) => (
       <p>{title}</p>
       <div className="border border-zinc-600 rounded-md p-2">
         {config ?
-          <LFOWaveform />
+          <LFOWaveform shape={config.shape}/>
           :
           <EmptyEnvelopeWaveform />
         }

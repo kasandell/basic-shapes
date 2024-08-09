@@ -10,7 +10,7 @@ const Triangle = ({...props}) => {
       {...props}
     >
       <path
-        d="M 10 90 L 60 10 L 110 90 L 160 10"
+        d="M 10 90 L 100 10 L 190 90"
       />
     </svg>
   );

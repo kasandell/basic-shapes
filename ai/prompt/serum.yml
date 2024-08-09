@@ -287,6 +287,8 @@ components:
             OFF - the lfo oscillates continuously forever, regardless of notes triggering
             ENV - the lfo oscillates once when a new note is triggered, and acts as an envelope
             TRIG - the lfo restarts every time a note is triggered, but oscillates continuously until the note is finished
+        shape:
+          $ref: "#/components/schemas/lfo_shape"
     lfo_input:
       description: a modulation for a given control based on an LFO. LFO represents how much of the input control the lfo takes up
       params:
@@ -446,6 +448,21 @@ components:
         SQUARE: make "beepy" and "boopy" computery noises but generally lack fuzz like the triangle. Squares are a step away from smoothness and more toward buzziness. Square waveforms drone at low frequencies, and by the nature of their upper and lower envelopes are the loudest waveform.
         PULSE: have a slight tinny quality at the higher frequencies. At lower frequencies, they buzz and drone. They are like square waves, except that the balance of staying on one vertical half vs staying on the other vertical half can be uneven.
         SAW: buzziest sounding of them all, sounding even harsher than a square wave, and that’s because it’s the richest in terms of harmonics.
+    lfo_shape:
+      description: the shape of the underlying lfo wave
+      type: string
+      enum:
+        - SINE
+        - TRIANGLE
+        - SAW_UP
+        - SAW_DOWN
+        - SQUARE
+      x-enumDescriptions:
+        SINE - the lfo will oscillate through a smooth sine wave
+        TRIANGLE - the lfo will oscillate to a sharp peak and back down
+        SAW_UP - the lfo will rise up to a maximum value and then clip down to 0
+        SAW_DOWN - the lfo will fall to 0 and then clip back to its maximum value
+        SQUARE - the lfo will sharply clip from 1 to 0
     filter_shape:
       description: the shape of the filter cutoff
       type: string

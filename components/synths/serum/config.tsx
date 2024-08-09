@@ -80,6 +80,7 @@ export interface EnvelopeConfig {
 export interface LFOConfig {
   rate: string;
   mode: string;
+  shape: string;
 }
 
 export interface SerumConfig {
