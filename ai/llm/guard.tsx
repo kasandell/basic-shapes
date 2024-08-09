@@ -13,7 +13,7 @@ import {
 import { redirect } from 'next/navigation';
 import { getErrorRedirect } from '@/utils/helpers';
 import { Json } from '@/types_db';
-import { createServerClient } from '@supabase/ssr';
+
 export default async function guardedRun(input: string, synthType: SynthType) {
   const supabase = createClient();
   let credits = await getGenerationCredits(supabase);
@@ -31,16 +31,31 @@ export default async function guardedRun(input: string, synthType: SynthType) {
   var runOutput: JSX.Element;
   try {
     const {output, component} = await run(input, synthType);
-    await chargeCredit(input, JSON.stringify(output));
-    return component;
+    const publicId = await chargeCredit(input, JSON.stringify(output));
+    return (
+      <div className="w-full h-full p-2">
+        <div className="flex flex-col inline-block h-full">
+          <div className="flex items-center justify-center py-2 w-full h-full">
+            <a href={`/api/vital/${publicId}/`}>
+              <span className="font-bold text-2xl rounded-lg border border-zinc-600 m-16 p-2">
+                [BETA] Download Vital Approximation
+              </span>
+            </a>
+          </div>
+          <div className="flex w-full h-full pt-2">
+            {component}
+          </div>
+        </div>
+      </div>
+    );
   } catch (error) {
     if (error instanceof SanitizationError) {
       // should charge users credits for being pain in my assholes
       await chargeCredit(input, undefined);
-      return redirect(getErrorRedirect("/", "Input error", "Something went wrong"))
+      return redirect(getErrorRedirect('/', 'Input error', 'Something went wrong'));
       //throw error;
     }
-    return redirect(getErrorRedirect("/", "Unknown error", "Something went wrong"))
+    return redirect(getErrorRedirect('/', 'Unknown error', 'Something went wrong'));
     //throw error;
   }
 }
@@ -52,7 +67,7 @@ async function chargeCredit(prompt: string, output: Json | undefined) {
     throw new Error('Unable to get user');
   }
   await decreaseGenerationCount(user);
-  await insertGenerationHistory(user, prompt, output);
+  return await insertGenerationHistory(user, prompt, output);
 }
 
 async function zeroCredits() {

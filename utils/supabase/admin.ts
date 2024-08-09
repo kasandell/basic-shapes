@@ -142,12 +142,18 @@ const insertGenerationHistory = async (user: SupabaseUser, prompt: string, outpu
     output: output,
   };
 
-  const { error: insertError } = await supabaseAdmin
+  const { data: public_id, error: insertError } = await supabaseAdmin
     .from('generation_history')
-    .insert(row);
+    .insert(row)
+    .select('public_id')
+    .single();
   if (insertError)
     throw new Error(`History insert failed: ${insertError.message}`);
   console.log(`History inserted: ${user.id}`);
+  // @ts-ignore
+  //console.log(public_id.public_id);
+  // @ts-ignore
+  return public_id?.public_id
 };
 
 const upsertProductRecord = async (product: Stripe.Product) => {

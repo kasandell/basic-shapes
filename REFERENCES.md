@@ -8,3 +8,12 @@ https://www.reasonexperts.com/sound-design-creating-an-acid-bass-line.html#:~:te
 https://synthesizer-design.fandom.com/wiki/Acid_Bass#:~:text=The%20acid%20bass%20is%20mostly,with%20rapid%20movements%20in%20sequencers.
 https://www.youtube.com/shorts/BA95YCqtEnc
 https://www.youtube.com/shorts/cPJe6hGzPog
+
+## Automation
+Use https://github.com/kushview/element/releases/tag/0.46.6
+Scan for serum, then can use it as a standalone here. 
+How to do screen automation
+
+https://github.com/mtytel/vital
+
+https://gist.github.com/0xdevalias/5a06349b376d01b2a76ad27a86b08c1b
