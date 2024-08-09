@@ -203,7 +203,7 @@ export const BASIC_VITAL_CONFIG: VitalConfig = {
     "filter_1_model": 0.0,
     "filter_1_on": 0.0,
     "filter_1_resonance": 0.5,
-    "filter_1_style": 0.0,
+    "filter_1_style": 1.0, // 1.0 is 24db
     "filter_2_blend": 0.0,
     "filter_2_blend_transpose": 42.0,
     "filter_2_cutoff": 60.0,

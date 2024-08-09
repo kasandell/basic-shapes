@@ -121,13 +121,18 @@ function mapEnv(config: EnvelopeConfig, vital: VitalConfig, vital_translated_des
     ['attack', {name: `env_${vital_translated_dest}_attack`, scale: .001}],
     ['hold', {name: `env_${vital_translated_dest}_hold`, scale: .001}],
     ['decay', {name: `env_${vital_translated_dest}_decay`, scale: .001}],
-    ['sustain', {name: `env_${vital_translated_dest}_sustain`, scale: .001}],
+    ['sustain', {name: `env_${vital_translated_dest}_sustain`, scale: 1}],
     ['release', {name: `env_${vital_translated_dest}_release`, scale: .001}],
   ])
   // map these numerically
   for (let [key, value] of mapping) {
-    // @ts-ignore
-    vital.settings[value.name] = config[key] * (value.scale ? value.scale : 1)
+    if (key == 'sustain') {
+      // @ts-ignore
+      vital.settings[value.name] = config[key] //* (value.scale ? value.scale : 1)
+    } else {
+      // @ts-ignore
+      vital.settings[value.name] = Math.pow(config[key] * 0.001, 1/4);//* (value.scale ? value.scale : 1)
+    }
   }
   return [vital, []]
 }
@@ -144,7 +149,7 @@ function mapFilter(config: FilterConfig, vital: VitalConfig): [VitalConfig, Inte
     ['filterOscB', {name: `osc_2_destination`, scale: undefined}],
     ['filterSub', {name: `osc_3_destination`, scale: undefined}],
     ['filterNoise', {name: `sample_destination`, scale: undefined}],
-    ['cutoff', {name: `filter_1_cutoff`, scale: .01}],
+    ['cutoff', {name: `filter_1_cutoff`, scale: 1}],
     ['resonance', {name: `filter_1_resonance`, scale: .01}],
     ['pan', {name: `filter_1_pan`, scale: .02}],
     ['drive', {name: `filter_1_drive`, scale: .01}],
@@ -164,10 +169,33 @@ function mapFilter(config: FilterConfig, vital: VitalConfig): [VitalConfig, Inte
       }
     } else {
       // @ts-ignore
-      vital.settings[value.name] = config[key].value * (value.scale ? value.scale : 1)
+      let oscValue = config[key] as ConfigurableValue;
+      if (oscValue.lfoMod) {
+        let im: IntermediateModulation = {
+          destination: value.name,
+          source: oscValue.lfoMod.lfo.toLowerCase(),
+          amount: oscValue.lfoMod.amount
+        }
+        modulations.push(im);
+      }
+      if (oscValue.envMod) {
+        let im: IntermediateModulation = {
+          destination: value.name,
+          source: oscValue.envMod.envelope.toLowerCase(),
+          amount: oscValue.envMod.amount
+        }
+        modulations.push(im)
+      }
+      if(key == 'cutoff') {
+        // don't ask me why this works. this is line of best fit from trial and error
+        vital.settings.filter_1_cutoff = 17.3282 * Math.log(0.122468 * config[key].value)
+      } else {
+        // @ts-ignore
+        vital.settings[value.name] = config[key].value * (value.scale ? value.scale : 1)
+      }
     }
   }
-  return [vital, []]
+  return [vital, modulations]
 }
 
 
