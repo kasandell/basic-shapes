@@ -83,6 +83,61 @@ export interface LFOConfig {
   shape: string;
 }
 
+export interface DelayEffect {
+  order: number;
+  type: string;
+  leftTempo: string;
+  rightTempo: string;
+  cutoff: ConfigurableValue;
+  resonance: ConfigurableValue;
+  feedback: ConfigurableValue;
+  mix: ConfigurableValue;
+}
+
+export interface CompressorEffect {
+  order: number;
+  type: string;
+  threshold: ConfigurableValue;
+  ratio: string;
+  attack: ConfigurableValue;
+  release: ConfigurableValue;
+  gain: ConfigurableValue;
+  mix: ConfigurableValue;
+}
+
+export interface ChorusEffect {
+  order: number;
+  rate: string;
+  delay1: ConfigurableValue;
+  delay2: ConfigurableValue;
+  depth: ConfigurableValue;
+  feed: ConfigurableValue;
+  filter: ChorusFilterConfig;
+  mix: ConfigurableValue;
+}
+
+export interface ChorusFilterConfig {
+  shape: string;
+  cutoff: ConfigurableValue;
+}
+
+export interface DistortionEffect {
+  order: number;
+  type: string;
+  drive: ConfigurableValue;
+  filter: string;
+  cutoff: ConfigurableValue;
+  resonance: ConfigurableValue;
+  mix: ConfigurableValue;
+}
+
+export interface EffectsRack {
+  chorus: ChorusEffect | null;
+  compressor: CompressorEffect | null;
+  delay: DelayEffect | null;
+  distortion: DistortionEffect | null;
+}
+
 export interface SerumConfig {
   oscA: OscillatorConfig;
   oscB: OscillatorConfig | null;
@@ -96,4 +151,5 @@ export interface SerumConfig {
   lfo2: LFOConfig | null;
   lfo3: LFOConfig | null;
   lfo4: LFOConfig | null;
+  effectsRack: EffectsRack | null;
 }

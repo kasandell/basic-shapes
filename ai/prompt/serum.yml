@@ -46,6 +46,10 @@ components:
           description: an arbitrary lfo that can be set if it is to be linked with other synth controls
           $ref: "#/components/schemas/lfo"
           nullable: true
+        effects_rack:
+          description: the effect rack for this synth
+          $ref: "#/components/effect_rack"
+          nullable: true
     oscillator:
       params:
         shape:
@@ -246,6 +250,240 @@ components:
             value:
               $ref: "#/components/schemas/positive_percentage"
               default: 100
+    chorus:
+      description: a chorus filter that copies the input sound several times with slightly altered pitch and timing to give a fuller sound. there are two sets of chorus voices
+      params:
+        order:
+          $ref: "#/components/schemas/effect_rack_order"
+        rate:
+          $ref: "#/components/schemas/rate"
+          default: 1_BAR
+        delay_1:
+          description: the delay for the first group of chorus voices
+          $ref: "#/components/schemas/controllable_value"
+          params:
+            value:
+              $ref: "#/components/schemas/time_ms"
+              default: 5
+              min: 0
+              max: 20
+        delay_2:
+          description: the delay for the second group of chorus voices
+          $ref: "#/components/schemas/controllable_value"
+          params:
+            value:
+              $ref: "#/components/schemas/time_ms"
+              default: 0
+              min: 0
+              max: 20
+        depth:
+          description: how much pitch warble occurs
+          $ref: "#/components/schemas/controllable_value"
+          params:
+            value:
+              $ref: "#/components/schemas/time_ms"
+              default: 26
+              min: 0
+              max: 26
+        feed:
+          description: how much the voices feed back into the filter
+          $ref: "#/components/schemas/controllable_value"
+          params:
+            value:
+              $ref: "#/components/schemas/positive_percentage"
+              default: 9
+              min: 0
+              max: 95
+        filter:
+          description: the filter to apply on the chorus effect
+          type: object
+          params:
+            shape:
+              $ref: "#/components/schemas/filter_shape"
+              default: "LOW"
+            cutoff:
+              $ref: "#/components/schemas/controllable_value"
+              params:
+                value:
+                  $ref: "#/components/schemas/frequency"
+                  default: 1000
+        mix:
+          description: how much to mix the wet sound with the underlying dry signal
+          $ref: "#/components/schemas/controllable_value"
+          params:
+            value:
+              $ref: "#/components/schemas/positive_percentage"
+              default: 50
+    distortion:
+      description: a distortion filter
+      params:
+        order:
+          $ref: "#/components/schemas/effect_rack_order"
+        type:
+          $ref: "#/components/schemas/distortion_type"
+        drive:
+          description: the amount of distortion to apply
+          $ref: "#/components/schemas/controllable_value"
+          params:
+            value:
+              $ref: "#/components/schemas/positive_percentage"
+              default: 25
+        filter:
+          description: the type of distortion filtering to apply
+          type: string
+          enum:
+            - OFF
+            - PRE
+            - POST
+          x-enumDescriptions:
+            OFF - no filtering applied on top of the distortion
+            PRE - apply filtering to the sound before the distortion
+            POST - apply filtering after the distortion
+        cutoff:
+          $ref: "#/components/schemas/controllable_value"
+          description: the cutoff frequency to apply the filter at
+          params:
+            value:
+              $ref: "#/components/schema/frequency"
+              default: 440
+              min: 0
+              max: 13290
+        resonance:
+          $ref: "#/components/schemas/controllable_value"
+          description: the amount of resonance/feedback from the filter circuit
+          params:
+            value:
+              type: number
+              format: float
+              min: 0.1
+              max: 7.6
+              default: 3
+        mix:
+          description: how much to mix the wet sound with the underlying dry signal
+          $ref: "#/components/schemas/controllable_value"
+          params:
+            value:
+              $ref: "#/components/schemas/positive_percentage"
+              default: 100
+    compressor:
+      # TODO: add multiband settings
+      description: an internal compressor filter
+      type: object
+      params:
+        order:
+          $ref: "#/components/schemas/effect_rack_order"
+        type:
+          $ref: "#/components/schemas/compressor_type"
+        threshold:
+          $ref: "#/components/schemas/controllable_value"
+          description: the audio threshold to apply the compressor at. 0db is no compression
+          params:
+            value:
+              $ref: "#/components/schema/relative_decibel"
+              default: 440
+        ratio:
+          description: the compression ratio. each enum value is the numerator with an implied denominator of 1
+          type: string
+          enum: [1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 3, 4, 5, 6, 7, 8, 10, 16, 32]
+        attack:
+          $ref: "#/components/schemas/controllable_value"
+          description: the attack time of the compression
+          params:
+            value:
+              $ref: "#/components/schema/time_ms"
+              default: 90
+              min: 0
+              max: 1000
+        release:
+          $ref: "#/components/schemas/controllable_value"
+          description: the release time of the compression
+          params:
+            value:
+              $ref: "#/components/schema/time_ms"
+              default: 90
+              min: 0
+              max: 1000
+        gain:
+          $ref: "#/components/schemas/controllable_value"
+          description: the decibel gain of the compressor
+          params:
+            value:
+              $ref: "#/components/schema/decibel"
+              default: 0
+              min: 0
+              max: 30
+        mix:
+          description: how much to mix the wet signal on top of the dry signal
+          $ref: "#/components/schemas/controllable_value"
+          params:
+            value:
+              $ref: "#/components/schemas/positive_percentage"
+              default: 100
+
+    delay:
+      description: a delay effect
+      type: object
+      params:
+        order:
+          $ref: "#/components/schemas/effect_rack_order"
+        type:
+          $ref: "#/components/schemas/delay_type"
+        left_tempo:
+          $ref: "#/components/scheams/rate"
+          default: 1_4
+        right_tempo:
+          $ref: "#/components/scheams/rate"
+          default: 1_4
+        cutoff:
+          $ref: "#/components/schemas/controllable_value"
+          description: the cutoff frequency to apply the filter at
+          params:
+            value:
+              $ref: "#/components/schema/frequency"
+              default: 440
+              min: 0
+              max: 13290
+        resonance:
+          $ref: "#/components/schemas/controllable_value"
+          description: the amount of resonance/feedback from the filter circuit
+          params:
+            value:
+              type: number
+              format: float
+              min: 0.1
+              max: 7.6
+              default: 3
+        feedback:
+          description: the feedback of the delay circuit
+          $ref: "#/components/schemas/controllable_value"
+          params:
+            value:
+              $ref: "#/components/schemas/positive_percentage"
+              default: 0
+        mix:
+          description: how much to mix the wet signal on top of the dry signal
+          $ref: "#/components/schemas/controllable_value"
+          params:
+            value:
+              $ref: "#/components/schemas/positive_percentage"
+              default: 30
+    effect_rack:
+      description: the effect rack of the synth, order of elements matters, where the first element processes the signal first, then the second. the order parameter should be set on each object to be used, in strictly increasing order of which the filter should be applied (0 based).
+      # TODO: is this the best schema
+      type: object
+      params:
+        chorus:
+          $ref: "#/components/schemas/chorus"
+          nullable: true
+        distortion:
+          $ref: "#/components/schemas/distortion"
+          nullable: true
+        compressor:
+          $ref: "#/components/schemas/compressor"
+          nullable: true
+        delay:
+          $ref: "#/components/schemas/delay"
+          nullable: true
     envelope:
       description: an envelope function, which is triggered on every note input to the synth. can be used to control other synth parameters dynamically
       params:
@@ -463,6 +701,46 @@ components:
         SAW_UP - the lfo will rise up to a maximum value and then clip down to 0
         SAW_DOWN - the lfo will fall to 0 and then clip back to its maximum value
         SQUARE - the lfo will sharply clip from 1 to 0
+    effect_rack_order:
+      description: the 0 based order in which to apply a certain effect in the effects rack. no duplicates, strictly increasing.
+      type: integer
+      min: 0
+      max: 9
+    distortion_type:
+      description: the type of distortion filter
+      type: string
+      enum:
+        - SOFT_CLIP
+        - HARD_CLIP
+        - LINEAR_FOLD
+        - SINE_FOLD
+        - DOWN_SAMPLE
+      x-enumDescriptions:
+        SOFT_CLIP - TODO
+        HARD_CLIP - TODO
+        LINEAR_FOLD - TODO
+        SINE_FOLD - TODO
+        DOWN_SAMPLE - TODO
+    compressor_type:
+      description: the type of compressor
+      type: string
+      enum:
+        - SINGLE_BAND
+        - MULTI_BAND
+      x-enumDescriptions:
+        SINGLE_BAND - TODO
+        MULTI_BAND - TODO
+    delay_type:
+      description: the type of delay
+      type: string
+      enum:
+        - NORMAL
+        - PING_PONG
+        - TAP_DELAY
+      x-enumDescriptions:
+        NORMAL - a standard diminishing delay
+        PING_PONG - the delay of L and R feed into eachother, causing sound to alternate from left to right side
+        TAP_DELAY - both delays are put in mono, in series - the L signal fires once with no feedback (tap) followed by the R signal operating as a typical delay
     filter_shape:
       description: the shape of the filter cutoff
       type: string

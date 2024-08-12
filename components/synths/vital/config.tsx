@@ -49,7 +49,7 @@ export interface VitalSettings {
   compressor_mix: number;
   compressor_on: number;
   compressor_release: number;
-  "custom_warps": LfoSettings[]; // 3
+  custom_warps: LfoSettings[]; // 3
   delay_aux_frequency: number;
   delay_aux_sync: number;
   delay_aux_tempo: number;
