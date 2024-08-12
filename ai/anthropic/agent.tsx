@@ -7,7 +7,8 @@ const anthropic = new Anthropic({
 });
 export async function runAnthropic(input: string) {
   const message = await anthropic.messages.create({
-    max_tokens: 1024,
+    // WHAT SHOULD MAX TOK BE
+    max_tokens: 2048,
     messages: [{ role: 'user', content: input }],
     temperature: 1.0,
     model: process.env['ANTHROPIC_MODEL_NAME'] ?? "claude-3-5-sonnet-20240620"
