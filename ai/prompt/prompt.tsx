@@ -25,5 +25,5 @@ Creativity is encouraged. Some general guidelines:
     - Pad : Square, Saw
     - Basses : Triangle, Square, Saw
     - Sub-Bass : Sine, Triangle
-ABOVE ALL ELSE, MAKE SURE YOU RETURN A VALID SYNTH OBJECT BASED ON THE SPEC.
+ABOVE ALL ELSE, MAKE SURE YOU RETURN A VALID SYNTH OBJECT BASED ON THE SPEC. DO NOT NEGLECT REQUIRED PARAMETERS.
 `
