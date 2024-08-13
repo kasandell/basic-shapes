@@ -1,27 +1,17 @@
 import React from 'react';
-import Knob from './knob';
-import { Envelope, EnvelopeConfig, EnvelopeModulation, LFO, LFOConfig } from '@/components/synths/serum/config';
+import { LFOConfig } from '@/components/synths/serum/config';
 import DisableableComponent from '@/components/ui/DisableableComponent/disableable-component';
-import EnvelopeWaveform from '@/components/icons/waveforms/EnvelopeWaveform';
-import EmptyEnvelopeWaveform from '@/components/icons/waveforms/EmptyEnvelopeWaveform';
 import LFOWaveform from '@/components/icons/waveforms/LFOWaveform';
 import Toggle from '@/components/synths/serum/toggle';
+import EmptyLfoWaveform from '@/components/icons/waveforms/EmptyLfoWaveform';
+import { translateRate } from '@/utils/synth/display-helpers';
 
 type LFOProps = {
   title: string;
   config: LFOConfig | null
 }
 
-function translateRate(rate: string) {
-  var parts = rate.split("_");
-  var [first, second] = [parts[0], parts[1]]
-  if (isNaN(Number(second))) {
-    return `${first} ${second.toLowerCase()}`
-  } else {
-    return `${first}/${second} note`
-  }
 
-}
 
 const LFOModule: React.FC<LFOProps> = ({title, config}: LFOProps) => (
   <DisableableComponent disabled={config === null}>
@@ -31,7 +21,7 @@ const LFOModule: React.FC<LFOProps> = ({title, config}: LFOProps) => (
         {config ?
           <LFOWaveform shape={config.shape}/>
           :
-          <EmptyEnvelopeWaveform />
+          <EmptyLfoWaveform />
         }
       </div>
       <div className="flex flex-row w-full h-full" >

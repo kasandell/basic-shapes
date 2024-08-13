@@ -37,7 +37,7 @@ export default async function guardedRun(input: string, synthType: SynthType) {
         <div className="flex flex-col inline-block h-full">
           <div className="flex items-center justify-center py-2 w-full h-full">
             <a href={`/api/vital/${publicId}/`}>
-              <span className="font-bold text-2xl rounded-lg border border-zinc-600 m-16 p-2">
+              <span className="font-semibold text-zinc-800 text-2xl rounded-lg border border-zinc-600 bg-white m-16 p-2 px-10 uppercase hover:bg-zinc-800 hover:text-white focus:border-transparent">
                 [BETA] Download Vital Approximation
               </span>
             </a>

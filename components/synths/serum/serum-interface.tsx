@@ -6,6 +6,7 @@ import FilterModule from './filter-module';
 import { SerumConfig } from '@/components/synths/serum/config';
 import EnvelopeModule from '@/components/synths/serum/envelope-module';
 import LFOModule from '@/components/synths/serum/lfo-module';
+import EffectsBankModule from '@/components/synths/serum/effects-bank-module';
 
 type SerumProps = {
   config: SerumConfig
@@ -36,6 +37,9 @@ const SerumInterface: React.FC<SerumProps> = ({config}: SerumProps) => (
         <LFOModule title="Lfo 2" config={config.lfo2 ?? null} />
         <LFOModule title="Lfo 3" config={config.lfo3 ?? null} />
         <LFOModule title="Lfo 4" config={config.lfo4 ?? null} />
+      </div>
+      <div className="w-full h-full">
+        <EffectsBankModule config={config.effectsRack ?? null} />
       </div>
     </div>
   </div>

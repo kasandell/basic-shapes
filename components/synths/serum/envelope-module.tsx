@@ -1,6 +1,6 @@
 import React from 'react';
 import Knob from './knob';
-import { Envelope, EnvelopeConfig, EnvelopeModulation } from '@/components/synths/serum/config';
+import { EnvelopeConfig } from '@/components/synths/serum/config';
 import DisableableComponent from '@/components/ui/DisableableComponent/disableable-component';
 import EnvelopeWaveform from '@/components/icons/waveforms/EnvelopeWaveform';
 import EmptyEnvelopeWaveform from '@/components/icons/waveforms/EmptyEnvelopeWaveform';
