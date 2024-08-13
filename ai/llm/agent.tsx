@@ -15,6 +15,7 @@ const camelcaseKeysDeep = require('camelcase-keys-deep');
 export default async function run(input: string, synthType: SynthType) {
   "use server"
   try {
+    input = input.trim();
     console.log("running")
     await sanitize(input)
     await new Promise(f => setTimeout(f, 1));
