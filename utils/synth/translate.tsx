@@ -191,7 +191,17 @@ function mapFilter(config: FilterConfig, vital: VitalConfig): [VitalConfig, Inte
         modulations.push(...handlePossibleModulation(key, value.name, oscValue));
         if (key == 'cutoff') {
           // don't ask me why this works. this is line of best fit from trial and error
+          console.log("FILTER CUTOFF")
+          console.log(config[key].value);
+          /*
+          double MPENote::getFrequencyInHertz (double frequencyOfA) const noexcept
+{
+    auto pitchInSemitones = double (initialNote) + totalPitchbendInSemitones;
+    return frequencyOfA * std::pow (2.0, (pitchInSemitones - 69.0) / 12.0);
+}
+           */
           vital.settings.filter_1_cutoff = 17.3282 * Math.log(0.122468 * config[key].value)
+          console.log(vital.settings.filter_1_cutoff);
         } else {
           // @ts-ignore
           vital.settings[value.name] = config[key].value * (value.scale ? value.scale : 1)
@@ -483,7 +493,7 @@ function mapDelay(config: DelayEffect, vital: VitalConfig): [VitalConfig, Interm
         modulations.push(...handlePossibleModulation(key, value.name, oscValue));
         if (key == 'cutoff') {
           // don't ask me why this works. this is line of best fit from trial and error
-          vital.settings.filter_1_cutoff = 17.3282 * Math.log(0.122468 * config[key].value)
+          vital.settings.delay_filter_cutoff = 17.3282 * Math.log(0.122468 * config[key].value)
         } else {
           // @ts-ignore
           vital.settings[value.name] = config[key].value * (value.scale ? value.scale : 1)
@@ -504,7 +514,7 @@ function mapDistortion(config: DistortionEffect, vital: VitalConfig): [VitalConf
   vital.settings.distortion_on = 1.0;
   let mapping: Map<string, Mapping> = new Map([
     ['type', {name: `distortion_type`, scale: undefined}],
-    ['drive', {name: `distortion_drive`, scale: 1.0}],
+    ['drive', {name: `distortion_drive`, scale: 30 / 100}],
     ['filter', {name: `distortion_filter_order`, scale: undefined}],
     ['cutoff', {name: `distortion_filter_cutoff`, scale: undefined}],
     ['resonance', {name: `distortion_filter_resonance`, scale: 7.5 / 100}],
@@ -524,7 +534,7 @@ function mapDistortion(config: DistortionEffect, vital: VitalConfig): [VitalConf
         modulations.push(...handlePossibleModulation(key, value.name, oscValue));
         if (key == 'cutoff') {
           // don't ask me why this works. this is line of best fit from trial and error
-          vital.settings.filter_1_cutoff = 17.3282 * Math.log(0.122468 * config[key].value)
+          vital.settings.distortion_filter_cutoff = 17.3282 * Math.log(0.122468 * config[key].value)
         } else {
           // @ts-ignore
           vital.settings[value.name] = config[key].value * (value.scale ? value.scale : 1)

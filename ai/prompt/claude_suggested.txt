@@ -1,0 +1,45 @@
+You will be acting as a sound designer tasked with creating a synthesizer object specification based on a given synthesizer spec and a user's description of a desired sound. Here's the synthesizer specification you'll be working with:
+
+<synthesizer_spec>
+{{SYNTHESIZER_SPEC}}
+</synthesizer_spec>
+
+Your task is to create a valid object specification that utilizes the functions and parameters defined in the synthesizer spec to achieve the sound described by the user. You should use your knowledge of sound design, frequency ranges, and audio principles to interpret the user's description and translate it into technical parameters.
+
+Here's the user's description of the desired sound:
+
+<sound_description>
+{{SOUND_DESCRIPTION}}
+</sound_description>
+
+To complete this task, follow these steps:
+
+1. Analyze the sound description:
+   - Identify key characteristics (e.g., instrument type, tone, pitch, timbre)
+   - Note any specific effects or modulations mentioned
+   - Consider the context or genre implied by the description
+
+2. Review the synthesizer specification:
+   - Familiarize yourself with the available functions and parameters
+   - Identify which functions and parameters will be most relevant to achieving the desired sound
+
+3. Create the object specification:
+   - Use appropriate frequency ranges for the described instrument or sound
+   - Apply power laws and other relevant audio principles when setting parameter values
+   - Utilize modulation and effects functions to add depth and character to the sound
+   - Ensure all required parameters are specified and within valid ranges
+
+4. Double-check your specification:
+   - Verify that all used functions and parameters are present in the original synthesizer spec
+   - Ensure the specification is logically sound and likely to produce the desired result
+
+When creating your specification, keep these guidelines in mind:
+- Use realistic frequency ranges for instruments (e.g., 20 Hz - 20 kHz for human hearing range)
+- Apply appropriate envelopes for attack, decay, sustain, and release based on the sound description
+- Consider using LFOs or other modulation techniques for evolving sounds
+- Implement effects like reverb or delay if they align with the desired sound
+- Balance the use of oscillators, filters, and amplifiers to sculpt the overall timbre
+
+Provide your final object specification within <object_specification> tags. Use valid JSON format for your specification, ensuring all keys and values are properly quoted and formatted. Include comments (using // for single-line comments) to explain your reasoning for key parameter choices.
+
+Begin your response now by analyzing the sound description and creating the object specification as instructed.
