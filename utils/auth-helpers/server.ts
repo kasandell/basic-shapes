@@ -361,7 +361,13 @@ export async function verifyAge(formData: FormData) {
   }
   try {
     await setAgeVerified(user);
-    await insertGenerationCredits(user, STARTER_GENERATION_CREDITS);
+    try {
+      await insertGenerationCredits(user, STARTER_GENERATION_CREDITS);
+    } catch (error) {
+      // Don't Block sign on flow
+      console.error("Error inserting starter generation credits");
+      console.error(error);
+    }
   } catch (error) {
     console.log(error);
     return getErrorRedirect(
