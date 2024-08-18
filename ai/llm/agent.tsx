@@ -52,8 +52,8 @@ async function loadSpecFile(): Promise<string> {
 async function callModel(prompt: string): Promise<string> {
   //const output =  await runAnthropic(prompt);
   //console.log(output);
-  return await fs.readFile(process.cwd() + '/ai/prompt/output_6.json', 'utf8')
-  //return await runAnthropic(prompt);
+  //return await fs.readFile(process.cwd() + '/ai/prompt/output_6.json', 'utf8')
+  return await runAnthropic(prompt);
 }
 
 async function sanitize(input: string): Promise<void> {
