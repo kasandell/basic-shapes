@@ -16,6 +16,11 @@ export default function VerifyAge({ redirectMethod }: VerifyAgeProps) {
   const router = redirectMethod === 'client' ? useRouter() : null;
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [checkboxState, setCheckboxState] = useState(false);
+  const [termsCheckboxState, setTermsCheckboxState] = useState(false);
+
+  const setTermsCheckbox = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setTermsCheckboxState(e.target.checked)
+  }
 
   const setCheckbox = (e: React.ChangeEvent<HTMLInputElement>) => {
     setCheckboxState(e.target.checked)
@@ -38,8 +43,19 @@ export default function VerifyAge({ redirectMethod }: VerifyAgeProps) {
           <div className="grid gap-1">
             <div className="flex items-center mb-4 mt-4">
               <label htmlFor="ageVerification" className="ms-2 text-md font-medium">
-                <input id="ageVerification" type="checkbox" name="ageVerification" checked={checkboxState} onChange={setCheckbox} className="w-4 h-4 mr-2 rounded bg-zinc-800 text-zinc-200 focus:ring-none focus:ring-0 focus:ring-offset-0" />
+                <input id="ageVerification" type="checkbox" name="ageVerification" checked={checkboxState}
+                       onChange={setCheckbox}
+                       className="w-4 h-4 mr-2 rounded bg-zinc-800 text-zinc-200 focus:ring-none focus:ring-0 focus:ring-offset-0" />
                 I certify that I am at least 18 years of age.
+              </label>
+            </div>
+
+            <div className="flex items-center mb-4 mt-4">
+              <label htmlFor="termsVerification" className="ms-2 text-md font-medium">
+                <input id="termsVerification" type="checkbox" name="termsVerification" checked={termsCheckboxState}
+                       onChange={setTermsCheckbox}
+                       className="w-4 h-4 mr-2 rounded bg-zinc-800 text-zinc-200 focus:ring-none focus:ring-0 focus:ring-offset-0" />
+                I certify that I have read and agree to the <Link className="text-blue-400" href="/privacypolicy.pdf">Privacy Policy</Link> and <Link className="text-blue-400" href="/termsofservice.pdf">Terms of Service</Link>
               </label>
             </div>
           </div>
@@ -48,7 +64,7 @@ export default function VerifyAge({ redirectMethod }: VerifyAgeProps) {
             type="submit"
             className="mt-1"
             loading={isSubmitting}
-            disabled={!checkboxState}
+            disabled={!checkboxState || !termsCheckboxState}
           >
             Verify & Continue
           </Button>

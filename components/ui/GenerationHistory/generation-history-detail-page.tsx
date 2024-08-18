@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import { Json } from '@/types_db';
 import VitalInterface from '@/components/synths/vital/vital-interface';
 import Button from '@/components/ui/Button';
+import {DownloadSimple} from '@phosphor-icons/react/dist/ssr/DownloadSimple'
 
 const SerumInterface = dynamic(() => import('../../synths/serum/serum-interface'), { ssr: false })
 export default async function GenerationDetailPage({generation}: {generation: Generation}) {
@@ -16,7 +17,10 @@ export default async function GenerationDetailPage({generation}: {generation: Ge
         <div className="flex items-center justify-center py-2">
           <a href={`/api/vital/${generation.public_id}/`}>
             <Button>
-              [BETA] Download Vital Approximation
+              <DownloadSimple size={32} />
+              <span className="pl-2">
+              Download Vital Approximation
+              </span>
             </Button>
           </a>
       </div>

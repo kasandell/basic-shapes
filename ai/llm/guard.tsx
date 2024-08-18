@@ -13,6 +13,7 @@ import {
 import { redirect } from 'next/navigation';
 import { getErrorRedirect } from '@/utils/helpers';
 import { Json } from '@/types_db';
+import { DownloadSimple } from '@phosphor-icons/react/dist/ssr/DownloadSimple';
 
 export default async function guardedRun(input: string, synthType: SynthType) {
   const supabase = createClient();
@@ -36,9 +37,12 @@ export default async function guardedRun(input: string, synthType: SynthType) {
       <div className="w-full h-full p-2">
         <div className="flex flex-col inline-block h-full">
           <div className="flex items-center justify-center py-2 w-full h-full">
-            <a href={`/api/vital/${publicId}/`}>
-              <span className="font-semibold text-zinc-800 text-2xl rounded-lg border border-zinc-600 bg-white m-16 p-2 px-10 uppercase hover:bg-zinc-800 hover:text-white focus:border-transparent">
-                [BETA] Download Vital Approximation
+            <a href={`/api/vital/${publicId}/`} >
+              <span className="flex flex-row font-semibold text-zinc-800 text-2xl rounded-lg border border-zinc-600 bg-white m-2 p-2 px-10 uppercase hover:bg-zinc-800 hover:text-white focus:border-transparent">
+                <DownloadSimple size={32} />
+                <span className="pl-2">
+                Download Vital Approximation
+                </span>
               </span>
             </a>
           </div>

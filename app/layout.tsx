@@ -6,7 +6,7 @@ import { PropsWithChildren, Suspense } from 'react';
 import { getURL } from '@/utils/helpers';
 import 'styles/main.css';
 
-const title = 'Synth Designer';
+const title = 'Basic Shapes';
 const description = 'Design wavetable synthesizers from text.';
 
 export const metadata: Metadata = {
