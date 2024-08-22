@@ -68,7 +68,7 @@ export default function Footer() {
           <div className="flex items-center h-10 space-x-6">
             <a
               aria-label="Twitter"
-              href="https://x.com/kyles_builds"
+              href="https://x.com/basic__shapes"
             >
               <Twitter />
             </a>
