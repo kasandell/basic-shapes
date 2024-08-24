@@ -195,3 +195,19 @@ export function translateCompressorEnabledBands(input: string) {
   }
   return bands;
 }
+
+export function translateEqualizerType(input: string) {
+  var eqType = 0.0;
+  switch (input) {
+    case 'SHELF':
+      eqType = 0.0;
+      break;
+    case 'PASS':
+      eqType = 1.0;
+      break;
+    default:
+      eqType = 0.0;
+      break;
+  }
+  return eqType;
+}

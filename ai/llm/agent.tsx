@@ -21,7 +21,6 @@ export default async function run(input: string, synthType: SynthType) {
     await new Promise(f => setTimeout(f, 1));
     const prompt = await createPrompt(input)
     const output = await callModel(prompt)
-    console.log(output);
     var obj = JSON.parse(output);
     obj = camelcaseKeysDeep(obj);
     // handle if not in synth key
@@ -66,4 +65,4 @@ async function sanitize(input: string): Promise<void> {
   ) {
     throw new SanitizationError("Contains Suspicious Instructions")
   }
-} 
+}

@@ -1,6 +1,14 @@
 import {
-  ChorusEffect, CompressorEffect,
-  ConfigurableValue, DelayEffect, DistortionEffect, EffectsRack, EnvelopeConfig, FilterConfig, LFOConfig,
+  ChorusEffect,
+  CompressorEffect,
+  ConfigurableValue,
+  DelayEffect,
+  DistortionEffect,
+  EffectsRack,
+  EnvelopeConfig,
+  EqualizerEffect,
+  FilterConfig,
+  LFOConfig,
   NoiseConfig,
   OscillatorConfig,
   SerumConfig,
@@ -15,11 +23,16 @@ import {
   translateLfoShape,
   translateTempoToVital,
   mapWaveformToPosition,
-  translateDelayType, translateDistortionType, translateDistortionFilterOrder, translateCompressorEnabledBands
+  translateDelayType,
+  translateDistortionType,
+  translateDistortionFilterOrder,
+  translateCompressorEnabledBands,
+  translateEqualizerType
 } from '@/utils/synth/translate-vital/map-enums';
 import { IntermediateModulation, Mapping } from '@/utils/synth/translate-vital/types';
 import { handlePossibleModulation } from '@/utils/synth/translate-vital/modulations';
 import { DEFAULT_EFFECTS_CHAIN_ORDER } from '@/utils/synth/translate-vital/constants';
+import { translateFrequency } from '@/utils/synth/translate-vital/map-frequency';
 
 // TODO: is caching a good idea here? on one hand we don't have to recreate the file every time, on the other hand its 300kb
 export const translateSerumToVital = /*cache(*/(config: SerumConfig) => {
@@ -200,7 +213,7 @@ function mapFilter(config: FilterConfig, vital: VitalConfig): [VitalConfig, Inte
     return frequencyOfA * std::pow (2.0, (pitchInSemitones - 69.0) / 12.0);
 }
            */
-          vital.settings.filter_1_cutoff = 17.3282 * Math.log(0.122468 * config[key].value)
+          vital.settings.filter_1_cutoff = translateFrequency(config[key].value)
           console.log(vital.settings.filter_1_cutoff);
         } else {
           // @ts-ignore
@@ -368,6 +381,11 @@ function mapEffectsRack(config: EffectsRack, vital: VitalConfig): [VitalConfig, 
     vital = newVital;
     modulations.push(...ims);
   }
+  if (config.equalizer) {
+    let [newVital, ims] = mapEqualizer(config.equalizer, vital);
+    vital = newVital;
+    modulations.push(...ims);
+  }
   return [vital, modulations]
 }
 
@@ -493,7 +511,7 @@ function mapDelay(config: DelayEffect, vital: VitalConfig): [VitalConfig, Interm
         modulations.push(...handlePossibleModulation(key, value.name, oscValue));
         if (key == 'cutoff') {
           // don't ask me why this works. this is line of best fit from trial and error
-          vital.settings.delay_filter_cutoff = 17.3282 * Math.log(0.122468 * config[key].value)
+          vital.settings.delay_filter_cutoff = translateFrequency(config[key].value)
         } else {
           // @ts-ignore
           vital.settings[value.name] = config[key].value * (value.scale ? value.scale : 1)
@@ -534,7 +552,7 @@ function mapDistortion(config: DistortionEffect, vital: VitalConfig): [VitalConf
         modulations.push(...handlePossibleModulation(key, value.name, oscValue));
         if (key == 'cutoff') {
           // don't ask me why this works. this is line of best fit from trial and error
-          vital.settings.distortion_filter_cutoff = 17.3282 * Math.log(0.122468 * config[key].value)
+          vital.settings.distortion_filter_cutoff = translateFrequency(config[key].value)
         } else {
           // @ts-ignore
           vital.settings[value.name] = config[key].value * (value.scale ? value.scale : 1)
@@ -547,7 +565,45 @@ function mapDistortion(config: DistortionEffect, vital: VitalConfig): [VitalConf
     }
   }
   return [vital, modulations]
+}
 
+function mapEqualizer(config: EqualizerEffect, vital: VitalConfig): [VitalConfig, IntermediateModulation[]] {
+  var modulations: IntermediateModulation[] = [];
+  vital.settings.eq_on = 1.0;
+  let mapping: Map<string, Mapping> = new Map([
+    ['lowType', {name: `eq_low_mode`, scale: undefined}],
+    ['lowCutoff', {name: `eq_low_cutoff`, scale: undefined}],
+    ['lowResonance', {name: `eq_low_resonance`, scale: 1/100}],
+    ['lowGain', {name: `eq_low_gain`, scale: 15/24}],
+    ['highType', {name: `eq_high_type`, scale: undefined}],
+    ['highCutoff', {name: `eq_high_cutoff`, scale: undefined}],
+    ['highResonance', {name: `eq_high_resonance`, scale: 1/100}],
+    ['highGain', {name: `eq_high_gain`, scale: 15 / 24}], // linear but clips at 15
+  ])
+  for (let [key, value] of mapping) {
+    try {
+      if (key.toLowerCase().includes('type')) {
+        // @ts-ignore
+        vital.settings[value.name] = translateEqualizerType(config[key]);
+      } else {
+        // @ts-ignore
+        let oscValue = config[key] as ConfigurableValue;
+        modulations.push(...handlePossibleModulation(key, value.name, oscValue));
+        if (key == 'cutoff') {
+          // don't ask me why this works. this is line of best fit from trial and error
+          vital.settings[value.name] = translateFrequency(config[key].value)
+        } else {
+          // @ts-ignore
+          vital.settings[value.name] = config[key].value * (value.scale ? value.scale : 1)
+        }
+      }
+    } catch (error) {
+      // @ts-ignore
+      console.error(`Error mapping equalizer key: ${key} config: ${config[key]}`);
+      console.error(error);
+    }
+  }
+  return [vital, modulations]
 }
 
 function mapCompressor(config: CompressorEffect, vital: VitalConfig): [VitalConfig, IntermediateModulation[]] {

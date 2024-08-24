@@ -3,7 +3,7 @@ import {
   ChorusEffect,
   CompressorEffect, DelayEffect,
   DistortionEffect,
-  EffectsRack,
+  EffectsRack, EqualizerEffect,
   LFOConfig
 } from '@/components/synths/serum/config';
 import DisableableComponent from '@/components/ui/DisableableComponent/disableable-component';
@@ -15,6 +15,7 @@ import ChorusModule from '@/components/synths/serum/chorus-module';
 import DistortionModule from '@/components/synths/serum/distortion-module';
 import CompressorModule from '@/components/synths/serum/compressor-module';
 import DelayModule from '@/components/synths/serum/delay-module';
+import EqualizerModule from '@/components/synths/serum/equalizer-module';
 
 type EffectsBankProps = {
   config: EffectsRack | null
@@ -35,7 +36,8 @@ function getNonNullComponents(config: EffectsRack) {
     ["chorus", config.chorus],
     ["distortion", config.distortion],
     ["delay", config.delay],
-    ["compressor", config.compressor]
+    ["compressor", config.compressor],
+    ["equalizer", config.equalizer]
   ]
     .filter(e => e[1] !== null && e[1] !== undefined)
     .map(el => {
@@ -55,6 +57,9 @@ function getNonNullComponents(config: EffectsRack) {
           break;
         case "compressor":
           e = <CompressorModule config={el[1] as CompressorEffect} key="compressor"/>
+          break;
+        case "equalizer":
+          e = <EqualizerModule config={el[1] as EqualizerEffect} key="equalizer"/>
           break;
       }
       // @ts-ignore

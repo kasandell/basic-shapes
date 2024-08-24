@@ -131,11 +131,24 @@ export interface DistortionEffect {
   mix: ConfigurableValue;
 }
 
+export interface EqualizerEffect {
+  order: number;
+  lowType: string;
+  lowCutoff: ConfigurableValue;
+  lowResonance: ConfigurableValue;
+  lowGain: ConfigurableValue;
+  highType: string;
+  highCutoff: ConfigurableValue;
+  highResonance: ConfigurableValue;
+  highGain: ConfigurableValue;
+}
+
 export interface EffectsRack {
   chorus: ChorusEffect | null;
   compressor: CompressorEffect | null;
   delay: DelayEffect | null;
   distortion: DistortionEffect | null;
+  equalizer: EqualizerEffect | null;
 }
 
 export interface SerumConfig {

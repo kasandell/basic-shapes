@@ -468,6 +468,72 @@ export const SERUM_SPEC =
             value:
               $ref: "#/components/schemas/positive_percentage"
               default: 30
+
+    equalizer:
+      description: an equalizer effect
+      type: object
+      params:
+        order:
+          $ref: "#/components/schemas/effect_rack_order"
+        low_type:
+          description: the equalizer type for the low end frequency eq
+          $ref: "#/components/schemas/equalizer_type"
+          default: SHELF
+        low_cutoff:
+          $ref: "#/components/schemas/controllable_value"
+          description: the cutoff frequency to apply the low eq type at
+          params:
+            value:
+              $ref: "#/components/schema/frequency"
+              default: 210
+              min: 22
+              max: 20000
+        low_resonance:
+          $ref: "#/components/schemas/controllable_value"
+          description: the resonance of the low eq filter
+          params:
+            value:
+              $ref: "#/components/schema/positive_percentage"
+              default: 60
+        low_gain:
+          $ref: "#/components/schemas/controllable_value"
+          description: the gain of the low eq filter
+          params:
+            value:
+              $ref: "#/components/schema/relative_decibel"
+              default: 0
+              min: -24
+              max: 24
+        high_type:
+          description: the equalizer type for the low end frequency eq
+          $ref: "#/components/schemas/equalizer_type"
+          default: SHELF
+        high_cutoff:
+          $ref: "#/components/schemas/controllable_value"
+          description: the cutoff frequency to apply the low eq type at
+          params:
+            value:
+              $ref: "#/components/schema/frequency"
+              default: 2040
+              min: 22
+              max: 20000
+        high_resonance:
+          $ref: "#/components/schemas/controllable_value"
+          description: the resonance of the low eq filter
+          params:
+            value:
+              $ref: "#/components/schema/positive_percentage"
+              default: 60
+        high_gain:
+          $ref: "#/components/schemas/controllable_value"
+          description: the gain of the low eq filter
+          params:
+            value:
+              $ref: "#/components/schema/relative_decibel"
+              default: 0
+              min: -24
+              max: 24
+
     effect_rack:
       description: the effect rack of the synth, order of elements matters, where the first element processes the signal first, then the second. the order parameter should be set on each object to be used, in strictly increasing order of which the filter should be applied (0 based).
       # TODO: is this the best schema
@@ -485,6 +551,10 @@ export const SERUM_SPEC =
         delay:
           $ref: "#/components/schemas/delay"
           nullable: true
+        equalizer:
+          $ref: "#/components/schemas/equalizer"
+          nullable: true
+
     envelope:
       description: an envelope function, which is triggered on every note input to the synth. can be used to control other synth parameters dynamically
       params:
@@ -749,6 +819,15 @@ export const SERUM_SPEC =
         - LOW
         - HIGH
       x-enumDescriptions:
-        LOW: a low pass filter to cut out high end frequencies
-        HIGH: a high pass filter to cut out low end frequencies
+        LOW - a low pass filter to cut out high end frequencies
+        HIGH - a high pass filter to cut out low end frequencies
+    equalizer_type:
+      description: the shape of the equalizer for a given spectrum
+      type: string
+      enum:
+        - SHELF
+        - PASS
+      x-enumDescriptions:
+        SHELF - a shelf filter that boosts frequencies above or below the specified frequency
+        PASS - a high or low pass filter that cutofs off frequencies above or below the specified frequency
 `

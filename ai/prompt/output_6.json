@@ -203,6 +203,29 @@
       "mix": {
         "value": 70
       }
+    },
+    "equalizer": {
+      "order": 4,
+      "low_type": "PASS",
+      "low_cutoff": {
+        "value": 210
+      },
+      "low_resonance": {
+        "value": 60
+      },
+      "low_gain": {
+        "value": 0
+      },
+      "high_type": "SHELF",
+      "high_cutoff": {
+        "value": 2040
+      },
+      "high_resonance": {
+        "value": 60
+      },
+      "high_gain": {
+        "value": 3.6
+      }
     }
   }
 }
