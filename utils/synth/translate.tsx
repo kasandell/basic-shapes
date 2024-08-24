@@ -575,7 +575,7 @@ function mapEqualizer(config: EqualizerEffect, vital: VitalConfig): [VitalConfig
     ['lowCutoff', {name: `eq_low_cutoff`, scale: undefined}],
     ['lowResonance', {name: `eq_low_resonance`, scale: 1/100}],
     ['lowGain', {name: `eq_low_gain`, scale: 15/24}],
-    ['highType', {name: `eq_high_type`, scale: undefined}],
+    ['highType', {name: `eq_high_mode`, scale: undefined}],
     ['highCutoff', {name: `eq_high_cutoff`, scale: undefined}],
     ['highResonance', {name: `eq_high_resonance`, scale: 1/100}],
     ['highGain', {name: `eq_high_gain`, scale: 15 / 24}], // linear but clips at 15
@@ -589,7 +589,7 @@ function mapEqualizer(config: EqualizerEffect, vital: VitalConfig): [VitalConfig
         // @ts-ignore
         let oscValue = config[key] as ConfigurableValue;
         modulations.push(...handlePossibleModulation(key, value.name, oscValue));
-        if (key == 'cutoff') {
+        if (key.toLowerCase().includes('cutoff')) {
           // don't ask me why this works. this is line of best fit from trial and error
           vital.settings[value.name] = translateFrequency(config[key].value)
         } else {
