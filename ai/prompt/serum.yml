@@ -532,10 +532,55 @@ components:
               default: 0
               min: -24
               max: 24
-
+    phaser:
+      description: a phaser object
+      type: object
+      params:
+        order:
+          $ref: "#/components/schemas/effect_rack_order"
+        rate:
+          $ref: "#/components/schemas/rate"
+          description: The phaser rate. Values above 1/32 are cliped to 1/32
+        depth:
+          $ref: "#/components/schemas/controllable_value"
+          description: the depth of the phaser effect
+          params:
+            value:
+              $ref: "#/components/schema/positive_percentage"
+              default: 50
+        frequency:
+          $ref: "#/components/schemas/controllable_value"
+          description: the depth of the phaser effect
+          params:
+            value:
+              $ref: "#/components/schema/frequency"
+              default: 660
+              min: 20
+              max: 18000
+        feedback:
+          $ref: "#/components/schemas/controllable_value"
+          description: the feedback of the phaser effect
+          params:
+            value:
+              $ref: "#/components/schema/positive_percentage"
+              default: 80
+        phase:
+          $ref: "#/components/schemas/controllable_value"
+          description: the phase of the phaser oscillation
+          params:
+            value:
+              $ref: "#/components/schema/phase"
+              default: 180
+        mix:
+          $ref: "#/components/schemas/controllable_value"
+          description: the mix of wet vs dry effect
+          params:
+            value:
+              $ref: "#/components/schema/positive_percentage"
+              default: 100
     effect_rack:
       description: the effect rack of the synth, order of elements matters, where the first element processes the signal first, then the second. the order parameter should be set on each object to be used, in strictly increasing order of which the filter should be applied (0 based).
-      # TODO: is this the best schema
+      # TODO: filter flanger phaser reverb
       type: object
       params:
         chorus:
@@ -552,6 +597,9 @@ components:
           nullable: true
         equalizer:
           $ref: "#/components/schemas/equalizer"
+          nullable: true
+        phaser:
+          $ref: "#/components/schemas/phaser"
           nullable: true
 
     envelope:

@@ -226,6 +226,25 @@
       "high_gain": {
         "value": 3.6
       }
+    },
+    "phaser": {
+      "order": 5,
+      "rate": "1_4",
+      "depth": {
+        "value": 50
+      },
+      "frequency": {
+        "value": 660
+      },
+      "feedback": {
+        "value": 50
+      },
+      "phase": {
+        "value": 180
+      },
+      "mix": {
+        "value": 100
+      }
     }
   }
 }

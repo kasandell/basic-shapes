@@ -10,7 +10,7 @@ import {
   FilterConfig,
   LFOConfig,
   NoiseConfig,
-  OscillatorConfig,
+  OscillatorConfig, PhaserEffect,
   SerumConfig,
   SubConfig
 } from '@/components/synths/serum/config';
@@ -33,6 +33,7 @@ import { IntermediateModulation, Mapping } from '@/utils/synth/translate-vital/t
 import { handlePossibleModulation } from '@/utils/synth/translate-vital/modulations';
 import { DEFAULT_EFFECTS_CHAIN_ORDER } from '@/utils/synth/translate-vital/constants';
 import { translateFrequency } from '@/utils/synth/translate-vital/map-frequency';
+import { translateRate } from '@/utils/synth/display-helpers';
 
 // TODO: is caching a good idea here? on one hand we don't have to recreate the file every time, on the other hand its 300kb
 export const translateSerumToVital = /*cache(*/(config: SerumConfig) => {
@@ -386,6 +387,11 @@ function mapEffectsRack(config: EffectsRack, vital: VitalConfig): [VitalConfig, 
     vital = newVital;
     modulations.push(...ims);
   }
+  if (config.phaser) {
+    let [newVital, ims] = mapPhaser(config.phaser, vital);
+    vital = newVital;
+    modulations.push(...ims);
+  }
   return [vital, modulations]
 }
 
@@ -403,7 +409,7 @@ function effectsBankOrder(config: EffectsRack) {
 
 function getPresentElementsInOrder(config: EffectsRack) {
   var fx: string[] = [];
-  for (let key of ['chorus', 'compressor', 'delay', 'distortion']) {
+  for (let key of ['chorus', 'compressor', 'delay', 'distortion', 'phaser', 'equalizer']) {
     // @ts-ignore
     if (config[key] !== undefined && config[key] !== null) {
       // @ts-ignore
@@ -641,6 +647,43 @@ function mapCompressor(config: CompressorEffect, vital: VitalConfig): [VitalConf
     } catch (error) {
       // @ts-ignore
       console.error(`Error mapping compressor key: ${key} config: ${config[key]}`);
+      console.error(error);
+    }
+  }
+  return [vital, modulations]
+}
+
+function mapPhaser(config: PhaserEffect, vital: VitalConfig): [VitalConfig, IntermediateModulation[]] {
+  var modulations: IntermediateModulation[] = [];
+  vital.settings.phaser_on = 1.0;
+  let mapping: Map<string, Mapping> = new Map([
+    ['rate', {name: `phaser_tempo`, scale: undefined}],
+    ['depth', {name: `phaser_mod_depth`, scale: 48/100}],
+    ['frequency', {name: `phaser_frequency`, scale: undefined}],
+    ['feedback', {name: `phaser_feedback`, scale: 0.01}],
+    ['phase', {name: `phaser_phase_offset`, scale: 1/360}],
+    ['mix', {name: `phaser_dry_wet`, scale: 0.01}]
+  ])
+  for (let [key, value] of mapping) {
+    try {
+      if (key.toLowerCase().includes('rate')) {
+        // @ts-ignore
+        vital.settings[value.name] = Math.min(translateTempoToVital(config[key]), 10); // clip this
+      } else {
+        // @ts-ignore
+        let oscValue = config[key] as ConfigurableValue;
+        modulations.push(...handlePossibleModulation(key, value.name, oscValue));
+        if (key.toLowerCase().includes('frequency')) {
+          // don't ask me why this works. this is line of best fit from trial and error
+          vital.settings[value.name] = translateFrequency(config[key].value)
+        } else {
+          // @ts-ignore
+          vital.settings[value.name] = config[key].value * (value.scale ? value.scale : 1)
+        }
+      }
+    } catch (error) {
+      // @ts-ignore
+      console.error(`Error mapping equalizer key: ${key} config: ${config[key]}`);
       console.error(error);
     }
   }

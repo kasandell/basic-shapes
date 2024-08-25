@@ -143,12 +143,23 @@ export interface EqualizerEffect {
   highGain: ConfigurableValue;
 }
 
+export interface PhaserEffect {
+  order: number;
+  rate: string;
+  depth: ConfigurableValue;
+  frequency: ConfigurableValue;
+  feedback: ConfigurableValue;
+  phase: ConfigurableValue;
+  mix: ConfigurableValue;
+}
+
 export interface EffectsRack {
   chorus: ChorusEffect | null;
   compressor: CompressorEffect | null;
   delay: DelayEffect | null;
   distortion: DistortionEffect | null;
   equalizer: EqualizerEffect | null;
+  phaser: PhaserEffect | null;
 }
 
 export interface SerumConfig {
