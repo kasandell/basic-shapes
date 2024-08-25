@@ -8,6 +8,7 @@ import {
   EnvelopeConfig,
   EqualizerEffect,
   FilterConfig,
+  FlangerEffect,
   LFOConfig,
   NoiseConfig,
   OscillatorConfig, PhaserEffect,
@@ -392,6 +393,11 @@ function mapEffectsRack(config: EffectsRack, vital: VitalConfig): [VitalConfig, 
     vital = newVital;
     modulations.push(...ims);
   }
+  if (config.flanger) {
+    let [newVital, ims] = mapFlanger(config.flanger, vital);
+    vital = newVital;
+    modulations.push(...ims);
+  }
   return [vital, modulations]
 }
 
@@ -409,7 +415,7 @@ function effectsBankOrder(config: EffectsRack) {
 
 function getPresentElementsInOrder(config: EffectsRack) {
   var fx: string[] = [];
-  for (let key of ['chorus', 'compressor', 'delay', 'distortion', 'phaser', 'equalizer']) {
+  for (let key of ['chorus', 'compressor', 'delay', 'distortion', 'phaser', 'equalizer', 'flanger']) {
     // @ts-ignore
     if (config[key] !== undefined && config[key] !== null) {
       // @ts-ignore
@@ -683,9 +689,46 @@ function mapPhaser(config: PhaserEffect, vital: VitalConfig): [VitalConfig, Inte
       }
     } catch (error) {
       // @ts-ignore
-      console.error(`Error mapping equalizer key: ${key} config: ${config[key]}`);
+      console.error(`Error mapping phaser key: ${key} config: ${config[key]}`);
       console.error(error);
     }
   }
   return [vital, modulations]
 }
+
+function mapFlanger(config: FlangerEffect, vital: VitalConfig): [VitalConfig, IntermediateModulation[]] {
+  var modulations: IntermediateModulation[] = [];
+  vital.settings.flanger_on = 1.0;
+  let mapping: Map<string, Mapping> = new Map([
+    ['rate', {name: `flanger_tempo`, scale: undefined}],
+    ['depth', {name: `flanger_mod_depth`, scale: 48/100}],
+    ['feedback', {name: `flanger_feedback`, scale: 0.01}],
+    ['phase', {name: `flanger_phase_offset`, scale: 1/360}],
+    ['mix', {name: `flanger_dry_wet`, scale: 0.01}]
+  ])
+  for (let [key, value] of mapping) {
+    try {
+      if (key.toLowerCase().includes('rate')) {
+        // @ts-ignore
+        vital.settings[value.name] = Math.min(translateTempoToVital(config[key]), 10); // clip this
+      } else {
+        // @ts-ignore
+        let oscValue = config[key] as ConfigurableValue;
+        modulations.push(...handlePossibleModulation(key, value.name, oscValue));
+        if (key.toLowerCase().includes('frequency')) {
+          // don't ask me why this works. this is line of best fit from trial and error
+          vital.settings[value.name] = translateFrequency(config[key].value)
+        } else {
+          // @ts-ignore
+          vital.settings[value.name] = config[key].value * (value.scale ? value.scale : 1)
+        }
+      }
+    } catch (error) {
+      // @ts-ignore
+      console.error(`Error mapping flanger key: ${key} config: ${config[key]}`);
+      console.error(error);
+    }
+  }
+  return [vital, modulations]
+}
+

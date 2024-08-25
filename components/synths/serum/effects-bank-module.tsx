@@ -3,7 +3,7 @@ import {
   ChorusEffect,
   CompressorEffect, DelayEffect,
   DistortionEffect,
-  EffectsRack, EqualizerEffect,
+  EffectsRack, EqualizerEffect, FlangerEffect,
   LFOConfig, PhaserEffect
 } from '@/components/synths/serum/config';
 import DisableableComponent from '@/components/ui/DisableableComponent/disableable-component';
@@ -17,6 +17,7 @@ import CompressorModule from '@/components/synths/serum/compressor-module';
 import DelayModule from '@/components/synths/serum/delay-module';
 import EqualizerModule from '@/components/synths/serum/equalizer-module';
 import PhaserModule from '@/components/synths/serum/phaser-module';
+import FlangerModule from '@/components/synths/serum/flanger-module';
 
 type EffectsBankProps = {
   config: EffectsRack | null
@@ -39,7 +40,8 @@ function getNonNullComponents(config: EffectsRack) {
     ["delay", config.delay],
     ["compressor", config.compressor],
     ["equalizer", config.equalizer],
-    ["phaser", config.phaser]
+    ["phaser", config.phaser],
+    ["flanger", config.flanger]
   ]
     .filter(e => e[1] !== null && e[1] !== undefined)
     .map(el => {
@@ -65,6 +67,9 @@ function getNonNullComponents(config: EffectsRack) {
           break;
         case "phaser":
           e = <PhaserModule config={el[1] as PhaserEffect} key="phaser"/>
+          break;
+        case "flanger":
+          e = <FlangerModule config={el[1] as FlangerEffect} key="flanger"/>
           break;
       }
       // @ts-ignore

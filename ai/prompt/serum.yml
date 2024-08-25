@@ -578,6 +578,43 @@ components:
             value:
               $ref: "#/components/schema/positive_percentage"
               default: 100
+    flanger:
+      description: a flanger object
+      type: object
+      params:
+        order:
+          $ref: "#/components/schemas/effect_rack_order"
+        rate:
+          $ref: "#/components/schemas/rate"
+          description: The phaser rate. Values above 1/32 are cliped to 1/32
+        depth:
+          $ref: "#/components/schemas/controllable_value"
+          description: the depth of the phaser effect
+          params:
+            value:
+              $ref: "#/components/schema/positive_percentage"
+              default: 50
+        feedback:
+          $ref: "#/components/schemas/controllable_value"
+          description: the feedback of the flanger effect
+          params:
+            value:
+              $ref: "#/components/schema/positive_percentage"
+              default: 50
+        phase:
+          $ref: "#/components/schemas/controllable_value"
+          description: the phase of the phaser oscillation
+          params:
+            value:
+              $ref: "#/components/schema/phase"
+              default: 180
+        mix:
+          $ref: "#/components/schemas/controllable_value"
+          description: the mix of wet vs dry effect
+          params:
+            value:
+              $ref: "#/components/schema/positive_percentage"
+              default: 100
     effect_rack:
       description: the effect rack of the synth, order of elements matters, where the first element processes the signal first, then the second. the order parameter should be set on each object to be used, in strictly increasing order of which the filter should be applied (0 based).
       # TODO: filter flanger phaser reverb
@@ -599,6 +636,9 @@ components:
           $ref: "#/components/schemas/equalizer"
           nullable: true
         phaser:
+          $ref: "#/components/schemas/phaser"
+          nullable: true
+        flanger:
           $ref: "#/components/schemas/phaser"
           nullable: true
 

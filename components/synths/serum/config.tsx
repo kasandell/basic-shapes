@@ -153,6 +153,15 @@ export interface PhaserEffect {
   mix: ConfigurableValue;
 }
 
+export interface FlangerEffect {
+  order: number;
+  rate: string;
+  depth: ConfigurableValue;
+  feedback: ConfigurableValue;
+  phase: ConfigurableValue;
+  mix: ConfigurableValue;
+}
+
 export interface EffectsRack {
   chorus: ChorusEffect | null;
   compressor: CompressorEffect | null;
@@ -160,6 +169,7 @@ export interface EffectsRack {
   distortion: DistortionEffect | null;
   equalizer: EqualizerEffect | null;
   phaser: PhaserEffect | null;
+  flanger: FlangerEffect | null;
 }
 
 export interface SerumConfig {

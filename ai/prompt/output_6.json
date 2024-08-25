@@ -245,6 +245,22 @@
       "mix": {
         "value": 100
       }
+    },
+    "flanger": {
+      "order": 6,
+      "rate": "1_4",
+      "depth": {
+        "value": 50
+      },
+      "feedback": {
+        "value": 50
+      },
+      "phase": {
+        "value": 180
+      },
+      "mix": {
+        "value": 100
+      }
     }
   }
 }
