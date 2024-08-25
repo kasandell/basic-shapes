@@ -261,6 +261,40 @@
       "mix": {
         "value": 100
       }
+    },
+    "reverb": {
+      "order": 7,
+      "type": "PLATE",
+      "size": {
+        "value": 100
+      },
+      "pre_delay": {
+        "value": 65
+      },
+      "decay": {
+        "value": 100
+      },
+      "low_cut": {
+        "value": 100
+      },
+      "high_cut": {
+        "value": 100
+      },
+      "damp": {
+        "value": 65
+      },
+      "width": {
+        "value": 100
+      },
+      "spin_depth": {
+        "value": 100
+      },
+      "spin_rate": {
+        "value": 100
+      },
+      "mix": {
+        "value": 100
+      }
     }
   }
 }

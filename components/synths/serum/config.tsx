@@ -162,6 +162,21 @@ export interface FlangerEffect {
   mix: ConfigurableValue;
 }
 
+export interface ReverbEffect {
+  order: number;
+  type: string;
+  size: ConfigurableValue;
+  preDelay: ConfigurableValue;
+  decay: ConfigurableValue;
+  lowCut: ConfigurableValue;
+  highCut: ConfigurableValue;
+  damp: ConfigurableValue;
+  width: ConfigurableValue;
+  spinRate: ConfigurableValue;
+  spinDepth: ConfigurableValue;
+  mix: ConfigurableValue;
+}
+
 export interface EffectsRack {
   chorus: ChorusEffect | null;
   compressor: CompressorEffect | null;
@@ -170,6 +185,7 @@ export interface EffectsRack {
   equalizer: EqualizerEffect | null;
   phaser: PhaserEffect | null;
   flanger: FlangerEffect | null;
+  reverb: ReverbEffect | null;
 }
 
 export interface SerumConfig {

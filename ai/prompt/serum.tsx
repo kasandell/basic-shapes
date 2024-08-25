@@ -616,6 +616,90 @@ export const SERUM_SPEC =
             value:
               $ref: "#/components/schema/positive_percentage"
               default: 100
+    reverb:
+      description: a reverb effect
+      type: object
+      params:
+        order:
+          $ref: "#/components/schemas/effect_rack_order"
+        type:
+          $ref: "#/components/schemas/reverb_type"
+          default: "PLATE"
+          description: The reverb algorithm to use. do not use HALL it is unsupported
+        size:
+          $ref: "#/components/schemas/controllable_value"
+          description: the size of the reverb effect
+          params:
+            value:
+              $ref: "#/components/schema/positive_percentage"
+              default: 50
+        pre_delay:
+          $ref: "#/components/schemas/controllable_value"
+          description: how long to wait before applying the reverb. no effect if reverb_type is HALL
+          params:
+            value:
+              $ref: "#/components/schema/time_ms"
+              default: 65
+              min: 0
+              max: 250
+        decay:
+          $ref: "#/components/schemas/controllable_value"
+          description: the decay of the reverb. no effect if reverb type is PLATE
+          params:
+            value:
+              $ref: "#/components/schema/time_ms"
+              default: 6500
+              min: 800
+              max: 12000
+        low_cut:
+          $ref: "#/components/schemas/controllable_value"
+          description: the low cut of the reverb effect
+          params:
+            value:
+              $ref: "#/components/schema/positive_percentage"
+              default: 50
+        high_cut:
+          $ref: "#/components/schemas/controllable_value"
+          description: the high cut of the reverb effect
+          params:
+            value:
+              $ref: "#/components/schema/positive_percentage"
+              default: 50
+        damp:
+          $ref: "#/components/schemas/controllable_value"
+          description: additional high frequency cut for the reverb. no effect if reverb type is PLATE
+          params:
+            value:
+              $ref: "#/components/schema/positive_percentage"
+              default: 50
+        width:
+          $ref: "#/components/schemas/controllable_value"
+          description: additional high frequency cut for the reverb. no effect if reverb type is PLATE
+          params:
+            value:
+              $ref: "#/components/schema/positive_percentage"
+              default: 50
+        spin_rate:
+          $ref: "#/components/schemas/controllable_value"
+          description: the spin rate of the reverb. no effect if reverb type is HALL
+          params:
+            value:
+              $ref: "#/components/schema/positive_percentage"
+              default: 50
+        spin_depth:
+          $ref: "#/components/schemas/controllable_value"
+          description: the spin depth of the reverb. no effect if reverb type is HALL
+          params:
+            value:
+              $ref: "#/components/schema/positive_percentage"
+              default: 50
+        mix:
+          $ref: "#/components/schemas/controllable_value"
+          description: the wet mix of the effect
+          params:
+            value:
+              $ref: "#/components/schema/positive_percentage"
+              default: 50
     effect_rack:
       description: the effect rack of the synth, order of elements matters, where the first element processes the signal first, then the second. the order parameter should be set on each object to be used, in strictly increasing order of which the filter should be applied (0 based).
       # TODO: filter flanger phaser reverb
@@ -642,7 +726,9 @@ export const SERUM_SPEC =
         flanger:
           $ref: "#/components/schemas/phaser"
           nullable: true
-
+        reverb:
+          $ref: "#/components/schemas/reverb"
+          nullable: true
     envelope:
       description: an envelope function, which is triggered on every note input to the synth. can be used to control other synth parameters dynamically
       params:
@@ -917,5 +1003,14 @@ export const SERUM_SPEC =
         - PASS
       x-enumDescriptions:
         SHELF - a shelf filter that boosts frequencies above or below the specified frequency
-        PASS - a high or low pass filter that cutofs off frequencies above or below the specified frequency
+        PASS - a high or low pass filter that cuts off frequencies above or below the specified frequency
+  reverb_type:
+    description: the type of reverb
+    type: string
+    enum:
+      - PLATE
+      - HALL
+    x-enumDescriptions:
+      PLATE - plate reverb
+      HALL - hall reverb
 `

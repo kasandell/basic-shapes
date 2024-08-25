@@ -12,6 +12,7 @@ import {
   LFOConfig,
   NoiseConfig,
   OscillatorConfig, PhaserEffect,
+  ReverbEffect,
   SerumConfig,
   SubConfig
 } from '@/components/synths/serum/config';
@@ -398,6 +399,11 @@ function mapEffectsRack(config: EffectsRack, vital: VitalConfig): [VitalConfig, 
     vital = newVital;
     modulations.push(...ims);
   }
+  if (config.reverb) {
+    let [newVital, ims] = mapReverb(config.reverb, vital);
+    vital = newVital;
+    modulations.push(...ims);
+  }
   return [vital, modulations]
 }
 
@@ -415,7 +421,7 @@ function effectsBankOrder(config: EffectsRack) {
 
 function getPresentElementsInOrder(config: EffectsRack) {
   var fx: string[] = [];
-  for (let key of ['chorus', 'compressor', 'delay', 'distortion', 'phaser', 'equalizer', 'flanger']) {
+  for (let key of ['chorus', 'compressor', 'delay', 'distortion', 'phaser', 'equalizer', 'flanger', 'reverb']) {
     // @ts-ignore
     if (config[key] !== undefined && config[key] !== null) {
       // @ts-ignore
@@ -732,3 +738,45 @@ function mapFlanger(config: FlangerEffect, vital: VitalConfig): [VitalConfig, In
   return [vital, modulations]
 }
 
+function mapReverb(config: ReverbEffect, vital: VitalConfig): [VitalConfig, IntermediateModulation[]] {
+  var modulations: IntermediateModulation[] = [];
+  vital.settings.reverb_on = 1.0;
+
+  let mapping: Map<string, Mapping> = new Map([
+    //['type', {name: ``, scale: undefined}],
+    ['size', {name: `reverb_size`, scale: 48/100}],
+    ['preDelay', {name: `reverb_decay`, scale: 0.01}],
+    //['decay', {name: `flanger_phase_offset`, scale: 1/360}],
+    ['lowCut', {name: `reverb_pre_low_cutoff`, scale: undefined}],
+    ['highCut', {name: `reverb_pre_high_cutoff`, scale: undefined}],
+    ['damp', {name: `reverb_chorus_amount`, scale: 0.01}],
+    ['width', {name: `reverb_size`, scale: 0.01}],
+    //['spinRate', {name: `flanger_dry_wet`, scale: 0.01}]
+    //['spinDepth', {name: `flanger_dry_wet`, scale: 0.01}]
+    ['mix', {name: `reverb_dry_wet`, scale: 0.01}]
+  ])
+  for (let [key, value] of mapping) {
+    try {
+      if (key.toLowerCase().includes('rate')) {
+        // @ts-ignore
+        vital.settings[value.name] = Math.min(translateTempoToVital(config[key]), 10); // clip this
+      } else {
+        // @ts-ignore
+        let oscValue = config[key] as ConfigurableValue;
+        modulations.push(...handlePossibleModulation(key, value.name, oscValue));
+        if (key.toLowerCase().includes('cut')) {
+          // don't ask me why this works. this is line of best fit from trial and error
+          vital.settings[value.name] = translateFrequency(config[key].value)
+        } else {
+          // @ts-ignore
+          vital.settings[value.name] = config[key].value * (value.scale ? value.scale : 1)
+        }
+      }
+    } catch (error) {
+      // @ts-ignore
+      console.error(`Error mapping reverb key: ${key} config: ${config[key]}`);
+      console.error(error);
+    }
+  }
+  return [vital, modulations]
+}
