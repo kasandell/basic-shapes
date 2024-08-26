@@ -29,7 +29,7 @@ import {
   translateDistortionType,
   translateDistortionFilterOrder,
   translateCompressorEnabledBands,
-  translateEqualizerType
+  translateEqualizerType, mapWaveformToWavetable
 } from '@/utils/synth/translate-vital/map-enums';
 import { IntermediateModulation, Mapping } from '@/utils/synth/translate-vital/types';
 import { handlePossibleModulation } from '@/utils/synth/translate-vital/modulations';
@@ -284,6 +284,7 @@ function mapSubSettings(config: SubConfig, vital: VitalConfig): [VitalConfig, In
       if (key == 'shape') {
         // @ts-ignore
         vital.settings[value.name] = mapWaveformToPosition(config[key]);
+        vital.settings.wavetables[vital_translated_dest - 1] = mapWaveformToWavetable(config[key]);
       } else {
         // @ts-ignore
         let oscValue = config[key] as ConfigurableValue;
@@ -329,6 +330,7 @@ function mapOscillatorSettings(config: OscillatorConfig, vital: VitalConfig, vit
       if (key == 'shape') {
         // @ts-ignore
         vital.settings[value.name] = mapWaveformToPosition(config[key]);
+        vital.settings.wavetables[vital_translated_dest - 1] = mapWaveformToWavetable(config[key]);
       } else {
         // @ts-ignore
         let oscValue = config[key] as ConfigurableValue;
@@ -463,6 +465,7 @@ function mapChorus(config: ChorusEffect, vital: VitalConfig): [VitalConfig, Inte
   var modulations: IntermediateModulation[] = [];
   vital.settings.chorus_on = 1.0;
   vital.settings.chorus_voices = 1.0; //serum is 4, non-configurable
+  vital.settings.chorus_spread = 0.5;
   let mapping: Map<string, Mapping> = new Map([
     ['rate', {name: `chorus_tempo`, scale: undefined}],
     ['delay1', {name: `chorus_delay_1`, scale: undefined}],

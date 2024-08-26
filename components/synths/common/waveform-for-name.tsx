@@ -5,6 +5,7 @@ import Saw from '@/components/icons/waveforms/Saw';
 import Pulse from '@/components/icons/waveforms/Pulse';
 import Square from '@/components/icons/waveforms/Square';
 import Sine from '@/components/icons/waveforms/Sine';
+import BasicMini from '@/components/icons/waveforms/BasicMini';
 
 const WaveformForName = ({name}: {name: string}) => {
   const twParams = "w-full h-full"
@@ -15,6 +16,7 @@ const WaveformForName = ({name}: {name: string}) => {
     "ROUND_RECTANGLE": <RoundRectangle className={twParams} />,
     "PULSE": <Pulse className={twParams} />,
     "SQUARE": <Square className={twParams} />,
+    "BASIC_MINI": <BasicMini className={twParams} />,
   }
   try {
     return elems[name]

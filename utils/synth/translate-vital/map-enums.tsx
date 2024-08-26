@@ -1,5 +1,7 @@
 import { LfoSettings } from '@/components/synths/vital/config';
 import { SAW_DOWN_LFO, SAW_UP_LFO, SINE_LFO, SQUARE_LFO, TRIANGLE_LFO } from '@/utils/synth/lfos';
+import { BASIC_SHAPES_WAVETABLE } from '@/utils/synth/translate-vital/wavetables/basic-shapes';
+import { BASIC_MINI_WAVETABLE } from '@/utils/synth/translate-vital/wavetables/basic-mini';
 
 export function translateTempoToVital(input: string) {
   var rate = 0.0;
@@ -112,8 +114,20 @@ export function mapWaveformToPosition(waveform: string) {
       return 90;
     case "ROUND_RECTANGLE":
       return 200;
+    case "BASIC_MINI":
+      return 0;
     default:
       return 0;
+  }
+}
+
+export function mapWaveformToWavetable(waveform: string) {
+  switch (waveform) {
+    // everything not basic mini gets basic shapes
+    case "BASIC_MINI":
+      return BASIC_MINI_WAVETABLE;
+    default:
+      return BASIC_SHAPES_WAVETABLE;
   }
 }
 

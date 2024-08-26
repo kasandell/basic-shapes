@@ -1,6 +1,6 @@
 {
   "osc_a": {
-    "shape": "SAW",
+    "shape": "BASIC_MINI",
     "unison": {
       "value": 2
     },

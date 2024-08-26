@@ -924,12 +924,14 @@ components:
         - SQUARE
         - PULSE
         - SAW
+        - BASIC_MINI
       x-enumDescriptions:
-        SINE: a sine wave that will produce smooth and clean outputs
-        TRIANGLE: waves are a compromise between the pulse waveforms's computery timbre with the smoothness of the sine. Triangle waveforms are the smoothest one can get while preserving the computery nature. The next waveforms will have a perceived "edge" to them, in the form of buzziness or upper-frequency sizzle, because their waveform involves a sharp slope (or no slope) to the other vertical half of the audio track.
-        SQUARE: make "beepy" and "boopy" computery noises but generally lack fuzz like the triangle. Squares are a step away from smoothness and more toward buzziness. Square waveforms drone at low frequencies, and by the nature of their upper and lower envelopes are the loudest waveform.
-        PULSE: have a slight tinny quality at the higher frequencies. At lower frequencies, they buzz and drone. They are like square waves, except that the balance of staying on one vertical half vs staying on the other vertical half can be uneven.
-        SAW: buzziest sounding of them all, sounding even harsher than a square wave, and that’s because it’s the richest in terms of harmonics.
+        SINE - a sine wave that will produce smooth and clean outputs
+        TRIANGLE - waves are a compromise between the pulse waveforms's computery timbre with the smoothness of the sine. Triangle waveforms are the smoothest one can get while preserving the computery nature. The next waveforms will have a perceived "edge" to them, in the form of buzziness or upper-frequency sizzle, because their waveform involves a sharp slope (or no slope) to the other vertical half of the audio track.
+        SQUARE -  make "beepy" and "boopy" computery noises but generally lack fuzz like the triangle. Squares are a step away from smoothness and more toward buzziness. Square waveforms drone at low frequencies, and by the nature of their upper and lower envelopes are the loudest waveform.
+        PULSE - have a slight tinny quality at the higher frequencies. At lower frequencies, they buzz and drone. They are like square waves, except that the balance of staying on one vertical half vs staying on the other vertical half can be uneven.
+        SAW - buzziest sounding of them all, sounding even harsher than a square wave, and that’s because it’s the richest in terms of harmonics.
+        BASIC_MINI - modeled after the moog synthesizer, this waveform is shaped similar to a logarithm and produces a very full, soft sound good for pads and leads
     lfo_shape:
       description: the shape of the underlying lfo wave
       type: string
@@ -1012,5 +1014,3 @@ components:
     x-enumDescriptions:
       PLATE - plate reverb
       HALL - hall reverb
-
-
