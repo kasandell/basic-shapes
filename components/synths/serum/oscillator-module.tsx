@@ -38,11 +38,6 @@ const OscillatorModule: React.FC<OscillatorModuleProps> = ({ title, config}: Osc
       </div>
       <div className="flex justify-between mt-2">
         <Knob label="WT POS" value={0} />
-        <div className="flex items-center">
-          <span className="text-gray-400 text-xs mr-1">REMAP 1</span>
-          <button className="bg-gray-700 px-1">{'<'}</button>
-          <button className="bg-gray-700 px-1 ml-1">{'>'}</button>
-        </div>
         <Knob label="PAN" value={config?.pan ?? 0} min={-50} max={50}/>
         <Knob label="LEVEL" value={config?.level ?? 0} min={0} max={100}/>
       </div>

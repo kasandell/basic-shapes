@@ -17,7 +17,7 @@ const DistortionModule: React.FC<DistortionModuleProps> = ({config}: DistortionM
     <div className="w-full h-full flex flex-row rounded-md bg-gray-600 justify-between items-center p-2 my-2">
       <p>Distortion</p>
       <p>{config?.type.replace("_", " ") ?? "TUBE"}</p>
-      <div className="flex flex-col">
+      <div className="flex flex-col space-y-0.5">
         <Toggle label={"OFF"} isOn={config?.filter == 'OFF' ?? false}/>
         <Toggle label={"PRE"} isOn={config?.filter == 'PRE' ?? false}/>
         <Toggle label={"POST"} isOn={config?.filter == 'POST' ?? false}/>

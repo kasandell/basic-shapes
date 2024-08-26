@@ -15,9 +15,9 @@ type LFOProps = {
 
 const LFOModule: React.FC<LFOProps> = ({title, config}: LFOProps) => (
   <DisableableComponent disabled={config === null}>
-    <div className="bg-gray-800 p-2 rounded-lg">
+    <div className="w-full h-full bg-gray-800 p-2 rounded-lg">
       <p>{title}</p>
-      <div className="border border-zinc-600 rounded-md p-2">
+      <div className="border border-zinc-600 rounded-md p-2 mb-2">
         {config ?
           <LFOWaveform shape={config.shape}/>
           :
@@ -25,7 +25,7 @@ const LFOModule: React.FC<LFOProps> = ({title, config}: LFOProps) => (
         }
       </div>
       <div className="flex flex-row w-full h-full" >
-        <div className="flex flex-col w-1/2 h-full space-y-1">
+        <div className="flex flex-col w-1/2 space-y-0.5">
           Mode
           <Toggle label="TRIG" isOn={config?.mode === 'TRIG' ?? false} />
           <Toggle label="ENV" isOn={config?.mode === 'ENV' ?? false} />

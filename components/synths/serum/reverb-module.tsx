@@ -23,7 +23,7 @@ const ReverbModule: React.FC<ReverbModuleProps> = ({config}: ReverbModuleProps) 
     <div className="w-full h-full flex flex-row rounded-md bg-gray-600 justify-between items-center p-2 my-2">
       <p className="w-1/4">Reverb</p>
       <div className="w-3/4 flex flex-row justify-between items-center">
-        <div className="flex flex-col">
+        <div className="flex flex-col space-y-0.5">
           <Toggle label={"PLATE"} isOn={config?.type == 'PLATE' ?? true}/>
           <Toggle label={"HALL"} isOn={config?.type == 'HALL' ?? false}/>
         </div>

@@ -14,7 +14,7 @@ const EnvelopeModule: React.FC<EnvelopeProps> = ({title, config}: EnvelopeProps)
   <DisableableComponent disabled={config === null}>
     <div className="bg-gray-800 p-2 rounded-lg">
       <p>{title}</p>
-      <div className="border border-zinc-600 rounded-md p-2">
+      <div className="border border-zinc-600 rounded-md p-2 mb-2">
         {config ?
           <EnvelopeWaveform attack={config.attack} hold={config.hold} decay={config.decay} sustain={config.sustain}
                             release={config.release} />
