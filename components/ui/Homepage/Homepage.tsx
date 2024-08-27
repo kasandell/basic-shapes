@@ -3,6 +3,8 @@ import Head from 'next/head'
 import dynamic from 'next/dynamic'
 import React from 'react';
 import HomepageContent from '@/components/ui/Homepage/HomepageContent';
+import HowToUsePage from '@/components/ui/Homepage/HowToUse';
+import BottomOfHomePage from '@/components/ui/Homepage/BottomOfHomePage';
 
 const AnimatedWaveform = dynamic(() => import('./AnimatedWaveform'), { ssr: false })
 const RotatingTextWheel = dynamic(() => import('./RotatingTextWheel'), { ssr: false })
@@ -16,17 +18,23 @@ const strings = [
 
 export default async function Homepage() {
   return (
-    <div className = "w-full h-screen">
-    <div className="relative">
-      <div className="w-full h-screen">
-        <AnimatedWaveform />
-      </div>
-      <div className="absolute inset-0 z-10">
-        <div className="flex flex-col">
-          <HomepageContent />
+    <div className="w-full h-screen">
+      <div className="relative w-full h-2/3">
+        <div className="w-full h-full">
+          <AnimatedWaveform />
+        </div>
+        <div className="absolute inset-0 z-10 h-full">
+          <div className="flex flex-col h-2/3">
+            <HomepageContent />
+          </div>
+          <div className="relative w-full h-1/3">
+            <HowToUsePage />
+          </div>
         </div>
       </div>
-    </div>
+      <div className="relative w-full h-1/5">
+        <BottomOfHomePage />
+      </div>
     </div>
   )
 }
