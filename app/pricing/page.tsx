@@ -20,10 +20,10 @@ export default async function PricingPage() {
 
   const sortedProducts: ProductWithPrices[] = (products ?? []).sort((a,b) => {
     const aPrice = a?.prices?.find(
-      (price) => price.interval === 'month'
+      (price: Price) => price.interval === 'month'
     )?.unit_amount ?? null;
     const bPrice = b?.prices?.find(
-      (price) => price.interval === 'month'
+      (price: Price) => price.interval === 'month'
     )?.unit_amount ?? null;
     console.log(aPrice, bPrice);
     if(aPrice === null && bPrice === null) {

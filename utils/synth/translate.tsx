@@ -612,6 +612,7 @@ function mapEqualizer(config: EqualizerEffect, vital: VitalConfig): [VitalConfig
         modulations.push(...handlePossibleModulation(key, value.name, oscValue));
         if (key.toLowerCase().includes('cutoff')) {
           // don't ask me why this works. this is line of best fit from trial and error
+          //@ts-ignore
           vital.settings[value.name] = translateFrequency(config[key].value)
         } else {
           // @ts-ignore
@@ -690,6 +691,7 @@ function mapPhaser(config: PhaserEffect, vital: VitalConfig): [VitalConfig, Inte
         modulations.push(...handlePossibleModulation(key, value.name, oscValue));
         if (key.toLowerCase().includes('frequency')) {
           // don't ask me why this works. this is line of best fit from trial and error
+          //@ts-ignore
           vital.settings[value.name] = translateFrequency(config[key].value)
         } else {
           // @ts-ignore
@@ -726,6 +728,7 @@ function mapFlanger(config: FlangerEffect, vital: VitalConfig): [VitalConfig, In
         modulations.push(...handlePossibleModulation(key, value.name, oscValue));
         if (key.toLowerCase().includes('frequency')) {
           // don't ask me why this works. this is line of best fit from trial and error
+          //@ts-ignore
           vital.settings[value.name] = translateFrequency(config[key].value)
         } else {
           // @ts-ignore
@@ -769,6 +772,7 @@ function mapReverb(config: ReverbEffect, vital: VitalConfig): [VitalConfig, Inte
         modulations.push(...handlePossibleModulation(key, value.name, oscValue));
         if (key.toLowerCase().includes('cut')) {
           // don't ask me why this works. this is line of best fit from trial and error
+          //@ts-ignore
           vital.settings[value.name] = translateFrequency(config[key].value)
         } else {
           // @ts-ignore
