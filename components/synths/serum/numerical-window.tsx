@@ -16,8 +16,8 @@ const NumericalWindow: React.FC<KnobProps> = ({ label, value = 0, min = 0, max =
   const lfo = !isNumber(value) ? (value as ConfigurableValue).lfoMod ?? null : null;
   return <div className="flex flex-col h-full items-center justify-center">
     <span className="text-gray-400 font-bold text-xs">{label} {windowStaticValue}</span>
-    {env ? <span className="text-xs font-bold text-gray-400 mt-1">{env.envelope} &#8594; {env.amount}</span> : <div />}
-    {lfo ? <span className="text-xs font-bold text-gray-400 mt-1">{lfo.lfo} &#8594; {lfo.amount}</span> : <div />}
+    {env ? <span className="text-xs font-bold text-gray-400 mt-1">{env.envelope.replace('_', ' ')} &#8594; {env.amount}</span> : <div />}
+    {lfo ? <span className="text-xs font-bold text-gray-400 mt-1">{lfo.lfo.replace('_', ' ')} &#8594; {lfo.amount}</span> : <div />}
   </div>;
 }
 export default NumericalWindow;

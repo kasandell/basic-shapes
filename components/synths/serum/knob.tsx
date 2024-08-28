@@ -111,9 +111,9 @@ const Knob: React.FC<KnobProps> = ({ label, value = 0, min = 0, max = 100}) => {
           {knobStaticValue}
         </text>
       </svg>
-      {env ? <span className="text-xs font-bold text-gray-400 mt-1">{env.envelope} &#8594; {env.amount}</span> :
+      {env ? <span className="text-xs font-bold text-gray-400 mt-1">{env.envelope.replace('_', ' ')} &#8594; {env.amount}</span> :
         <div />}
-      {lfo ? <span className="text-xs font-bold text-gray-400 mt-1">{lfo.lfo} &#8594; {lfo.amount}</span> : <div />}
+      {lfo ? <span className="text-xs font-bold text-gray-400 mt-1">{lfo.lfo.replace('_', ' ')} &#8594; {lfo.amount}</span> : <div />}
       <span className="text-xs text-gray-400 mt-1">{label}</span>
     </div>
   );
