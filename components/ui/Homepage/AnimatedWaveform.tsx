@@ -62,7 +62,7 @@ const AnimatedWaveform = () => {
     }
   }, [])
 
-  return <canvas ref={canvasRef} className="w-full h-full" />
+  return <canvas ref={canvasRef} className="w-full h-auto md:h-full" />
 }
 
 export default AnimatedWaveform

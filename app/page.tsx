@@ -22,7 +22,7 @@ export default async function PricingPage() {
 
   if (!user) {
     return (
-      <div className="h-screen">
+      <div className="h-auto pb-2 md:h-screen">
         <Homepage />
       </div>
     )
@@ -30,13 +30,13 @@ export default async function PricingPage() {
 
   if(user && !ageVerified) {
     return redirect('/verification/age');
-  } 
+  }
   return (
     <div>
       <TooltipProvider>
         <Chat />
       </TooltipProvider>
     </div>
-        
+
   );
 }

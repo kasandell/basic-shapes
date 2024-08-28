@@ -6,7 +6,7 @@ import { redirect, useRouter } from 'next/navigation';
 export default async function BottomOfHomePage() {
   const router = useRouter();
   return (
-    <div className="w-full h-full flex flex-col justify-center">
+    <div className="w-full h-auto flex flex-col justify-center pt-2">
       <div className="w-full flex items-center justify-center">
         <h2 className="text-2xl font-semibold mb-6">No more youtube tutorials. No more packs.</h2>
       </div>

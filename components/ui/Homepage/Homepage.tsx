@@ -18,21 +18,21 @@ const strings = [
 
 export default async function Homepage() {
   return (
-    <div className="w-full h-screen">
-      <div className="relative w-full h-2/3">
+    <div className="w-full h-auto md:h-full">
+      <div className="relative w-full h-auto md:h-1/3">
         <div className="w-full h-full">
           <AnimatedWaveform />
         </div>
         <div className="absolute inset-0 z-10 h-full">
-          <div className="flex flex-col h-2/3">
+          <div className="flex flex-col h-full">
             <HomepageContent />
-          </div>
-          <div className="relative w-full h-1/3">
-            <HowToUsePage />
           </div>
         </div>
       </div>
-      <div className="relative w-full h-1/5">
+      <div className="w-full h-auto md:h-1/3">
+        <HowToUsePage />
+      </div>
+      <div className="w-full h-auto md:h-1/5">
         <BottomOfHomePage />
       </div>
     </div>

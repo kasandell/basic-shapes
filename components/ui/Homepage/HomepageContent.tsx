@@ -18,7 +18,7 @@ export default async function HomepageContent() {
       <div className="flex flex-col min-h-full justify-center items-center">
         <h2 className="text-4xl font-bold mb-6"></h2>
         <p className="text-xl mb-6"></p>
-        <div className="w-full h-8 flex justify-center items-center">
+        <div className="w-full min-h-8 h-auto flex justify-center items-center">
           <RotatingTextWheel strings={strings} />
         </div>
       </div>
