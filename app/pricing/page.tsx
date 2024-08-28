@@ -29,14 +29,14 @@ export default async function PricingPage() {
     if(aPrice === null && bPrice === null) {
       return 0;
     } else if(aPrice === null) {
-      return 1;
-    } else if(bPrice === null) {
       return -1;
+    } else if(bPrice === null) {
+      return 1;
     } else {
       if(aPrice < bPrice){
         return -1;
       }else if (aPrice > bPrice){
-        return -1;
+        return 1;
       }
       return 0;
     }
