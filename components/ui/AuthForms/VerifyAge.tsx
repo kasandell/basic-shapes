@@ -55,7 +55,7 @@ export default function VerifyAge({ redirectMethod }: VerifyAgeProps) {
                 <input id="termsVerification" type="checkbox" name="termsVerification" checked={termsCheckboxState}
                        onChange={setTermsCheckbox}
                        className="w-4 h-4 mr-2 rounded bg-zinc-800 text-zinc-200 focus:ring-none focus:ring-0 focus:ring-offset-0" />
-                I certify that I have read and agree to the <Link className="text-blue-400" href="/privacypolicy.pdf">Privacy Policy</Link> and <Link className="text-blue-400" href="/termsofservice.pdf">Terms of Service</Link>
+                I certify that I have read and agree to the <Link className="text-blue-400" href="/about/privacy-policy">Privacy Policy</Link> and <Link className="text-blue-400" href="/about/terms-of-service">Terms of Service</Link>
               </label>
             </div>
           </div>
