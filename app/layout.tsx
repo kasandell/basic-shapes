@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: PropsWithChildren) {
   return (
     <html lang="en">
-    <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_ANALYTICS_ID}/>
+    <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_ANALYTICS_ID ?? 'ANALYTICS_ID_REMOVED'}/>
     <body className="bg-black h-auto">
     <Navbar />
     <main
