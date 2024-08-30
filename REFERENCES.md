@@ -17,3 +17,19 @@ How to do screen automation
 https://github.com/mtytel/vital
 
 https://gist.github.com/0xdevalias/5a06349b376d01b2a76ad27a86b08c1b
+
+
+## OG google script
+```tsx
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=ID">
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', ID);
+</script>
+
+```
