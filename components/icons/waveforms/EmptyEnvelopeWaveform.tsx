@@ -1,6 +1,6 @@
 import React from 'react';
 
-const EmptyEnvelopeWaveform = () => {
+const EmptyEnvelopeWaveform = ({...props}) => {
   const maxHeight = 200;
   const maxWidth = 300;
   return (
@@ -9,7 +9,7 @@ const EmptyEnvelopeWaveform = () => {
       fill="none"
       stroke="currentColor"
       xmlns="http://www.w3.org/2000/svg"
-      className="w-full h-full"
+      {...props}
     >
     </svg>
   );

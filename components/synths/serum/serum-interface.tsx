@@ -13,7 +13,7 @@ type SerumProps = {
 };
 const SerumInterface: React.FC<SerumProps> = ({ config }: SerumProps) => {
   return (
-    <div className="bg-gray-900 p-4">
+    <div className="h-auto bg-gray-900 p-4">
       <div className="flex flex-col">
         <div className="flex flex-row py-2">
           <div className="w-1/5 pr-2">
@@ -32,7 +32,7 @@ const SerumInterface: React.FC<SerumProps> = ({ config }: SerumProps) => {
             <FilterModule config={config.filter ?? null} />
           </div>
         </div>
-        <div className="h-96 flex flex-row items-center justify-evenly py-2">
+        <div className="h-auto flex flex-row items-center justify-evenly py-2">
           <EnvelopeModule title="Env 1" config={config.env1} />
           <EnvelopeModule title="Env 2" config={config.env2 ?? null} />
           <EnvelopeModule title="Env 3" config={config.env3 ?? null} />
