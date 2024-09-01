@@ -156,6 +156,25 @@ const insertGenerationHistory = async (user: SupabaseUser, prompt: string, outpu
   return public_id?.public_id
 };
 
+const insertDownloadHistory = async (user: SupabaseUser, public_id: string, status: string = 'SUCCESS') => {
+  const row = {
+    user_id: user.id,
+    generation_public_id: public_id,
+    status: status,
+  };
+
+  const { data: inserted, error: insertError } = await supabaseAdmin
+    .from('download_history')
+    .insert(row)
+    .select('id')
+    .single();
+  if (insertError)
+    throw new Error(`History insert failed: ${insertError.message}`);
+  console.log(`Download history inserted: ${user.id}`);
+  // @ts-ignore
+  return inserted?.id
+};
+
 const upsertProductRecord = async (product: Stripe.Product) => {
   const productData: Product = {
     id: product.id,
@@ -458,6 +477,7 @@ export {
   setAgeVerified,
   getGenerationCreditsExpiredAdmin,
   getGenerationCreditsAdmin,
+  insertDownloadHistory,
   insertGenerationHistory,
   insertGenerationCredits,
   updateGenerationCredits,
