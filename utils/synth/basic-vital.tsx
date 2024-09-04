@@ -1,7 +1,7 @@
 import { VitalConfig, VitalSettings } from '@/components/synths/vital/config';
 
 export const BASIC_VITAL_CONFIG: VitalConfig = {
-  "author": "synth designer",
+  "author": "Basic Shapes",
   "comments": "",
   "macro1": "MACRO 1",
   "macro2": "MACRO 2",
