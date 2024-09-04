@@ -1,15 +1,12 @@
 'use server'
 import { SynthType } from '@/constants/synth-type';
 import { LLMException, SanitizationError } from '@/ai/llm/exception';
-import { promises as fs } from 'fs';
-import { cache } from 'react';
 import { SynthOutput } from '@/components/ui/Chat/synth-output';
 import { SerumConfig } from '@/components/synths/serum/config';
 import { runAnthropic } from '@/ai/anthropic/agent';
 import { SERUM_SPEC } from '@/ai/prompt/serum';
 import { PROMPT_TEMPLATE } from '@/ai/prompt/prompt';
 const camelcaseKeysDeep = require('camelcase-keys-deep');
-
 
 
 export default async function run(input: string, synthType: SynthType) {
@@ -51,8 +48,8 @@ async function loadSpecFile(): Promise<string> {
 async function callModel(prompt: string): Promise<string> {
   //const output =  await runAnthropic(prompt);
   //console.log(output);
-  return await fs.readFile(process.cwd() + '/ai/prompt/output_6.json', 'utf8')
-  //return await runAnthropic(prompt);
+  //return await fs.readFile(process.cwd() + '/ai/prompt/output_6.json', 'utf8')
+  return await runAnthropic(prompt);
 }
 
 async function sanitize(input: string): Promise<void> {

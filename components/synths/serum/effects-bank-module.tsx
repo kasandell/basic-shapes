@@ -46,7 +46,6 @@ function getNonNullComponents(config: EffectsRack) {
       var e: JSX.Element;
       // @ts-ignore
       var order: number = el[1].order;
-      console.log(order, el[0]);
       switch(el[0]) {
         case "chorus":
           e = <ChorusModule config={el[1] as ChorusEffect} key="chorus"/>
@@ -81,7 +80,6 @@ function getNonNullComponents(config: EffectsRack) {
 }
 
 const EffectsBankModule: React.FC<EffectsBankProps> = ({config}: EffectsBankProps) => (
-  //{config !== null ? getNonNullComponents(config) : <div/>}
   <DisableableComponent disabled={config === null}>
     <div className="w-full h-full bg-gray-800 p-2 rounded-lg flex flex-col">
       <p className="font-semibold uppercase">Effects:</p>

@@ -9,9 +9,9 @@ export default async function GenerationHistoryGridItem({generation}: {generatio
   return (
     <Link href={`/generations/${generation.public_id}`}>
     <div className="w-full h-full border border-zinc-600 rounded-lg shadow-lg flex flex-col items-center justify-center">
-      <p>{generation.prompt}</p>
-      <Equalizer size={64} />
-      <p>{formattedDate}</p>
+      <p className="text-md m-2">{generation.prompt}</p>
+      <Equalizer size={64} className="text-zinc-500"/>
+      <p className="text-md m-2 text-zinc-500">{formattedDate}</p>
     </div>
     </Link>
   )

@@ -1,6 +1,6 @@
 "use server"
 import { SynthType } from '@/constants/synth-type';
-import { getGenerationCredits, getUser } from '@/utils/supabase/queries';
+import { getGenerationCredits, getSpecificGeneration, getUser } from '@/utils/supabase/queries';
 import { createClient } from '@/utils/supabase/server';
 import { InsufficientCreditsException, SanitizationError } from '@/ai/llm/exception';
 import run from '@/ai/llm/agent';
@@ -13,7 +13,6 @@ import {
 import { redirect } from 'next/navigation';
 import { getErrorRedirect } from '@/utils/helpers';
 import { Json } from '@/types_db';
-import { DownloadSimple } from '@phosphor-icons/react/dist/ssr/DownloadSimple';
 
 export default async function guardedRun(input: string, synthType: SynthType) {
   const supabase = createClient();
@@ -33,34 +32,14 @@ export default async function guardedRun(input: string, synthType: SynthType) {
   try {
     const {output, component} = await run(input, synthType);
     const publicId = await chargeCredit(input, JSON.stringify(output));
-    return (
-      <div className="w-full h-full p-2">
-        <div className="flex flex-col inline-block h-full">
-          <div className="flex items-center justify-center py-2 w-full h-full">
-            <a href={`/api/vital/${publicId}/`} >
-              <span className="flex flex-row font-semibold text-zinc-800 text-2xl rounded-lg border border-zinc-600 bg-white m-2 p-2 px-10 uppercase hover:bg-zinc-800 hover:text-white focus:border-transparent">
-                <DownloadSimple size={32} />
-                <span className="pl-2">
-                Download Vital Approximation
-                </span>
-              </span>
-            </a>
-          </div>
-          <div className="flex flex-col items-center justify-center w-full h-full pt-2">
-            {component}
-          </div>
-        </div>
-      </div>
-    );
+    return [output, publicId];
   } catch (error) {
     if (error instanceof SanitizationError) {
       // should charge users credits for being pain in my assholes
       await chargeCredit(input, undefined);
       return redirect(getErrorRedirect('/', 'Input error', 'Something went wrong'));
-      //throw error;
     }
     return redirect(getErrorRedirect('/', 'Unknown error', 'Something went wrong'));
-    //throw error;
   }
 }
 

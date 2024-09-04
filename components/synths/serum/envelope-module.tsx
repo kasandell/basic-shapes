@@ -21,7 +21,7 @@ const EnvelopeModule: React.FC<EnvelopeProps> = ({title, config}: EnvelopeProps)
           {config ?
             <EnvelopeWaveform attack={config.attack} hold={config.hold} decay={config.decay} sustain={config.sustain}
               //@ts-ignore
-                              release={config.release} className="w-full h-full stroke-2 text-blue-500" />
+                              release={config.release} className="w-full h-full text-blue-400 stroke-2" />
             : <EmptyEnvelopeWaveform />
           }
         </div>
