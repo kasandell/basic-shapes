@@ -6,19 +6,20 @@ import Square from '@/components/icons/waveforms/Square';
 import Sine from '@/components/icons/waveforms/Sine';
 
 const LFOWaveform = ({shape}: {shape: string}) => {
+  const props = "w-full h-full text-blue-500 stroke-2"
   switch (shape) {
     case 'SAW_UP':
-      return <SawUp className="w-full h-full"/>;
+      return <SawUp className={props}/>;
     case 'SAW_DOWN':
-      return <SawDown className="w-full h-full"/>;
+      return <SawDown className={props}/>;
     case 'SQUARE':
-      return <Square className="w-full h-full"/>;
+      return <Square className={props}/>;
     case 'SINE':
-      return <Sine className="w-full h-full"/>;
+      return <Sine className={props}/>;
     case 'TRIANGLE':
-      return <Triangle className="w-full h-full"/>;
+      return <Triangle className={props}/>;
     default:
-      return <Triangle className="w-full h-full"/>;
+      return <Triangle className={props}/>;
   }
   //const maxHeight = 200;
   //const maxWidth = 300;

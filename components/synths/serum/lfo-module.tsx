@@ -17,7 +17,7 @@ const LFOModule: React.FC<LFOProps> = ({title, config}: LFOProps) => (
   <DisableableComponent disabled={config === null}>
     <div className="w-full h-full bg-gray-800 p-2 rounded-lg">
       <p>{title}</p>
-      <div className="border border-zinc-600 rounded-md p-2 mb-2">
+      <div className="border border-zinc-600 bg-gray-700 rounded-md p-2 mb-2">
         {config ?
           <LFOWaveform shape={config.shape}/>
           :

@@ -10,19 +10,19 @@ type FilterProps = {
   config: FilterConfig | null
 }
 
-const FilterModule: React.FC<FilterProps> = ({config}: FilterProps) => (
+const FilterModule: React.FC<FilterProps> = ({config}: FilterProps) => {
+  const filterParams = 'w-full h-full stroke-2 text-blue-400'
+  return (
   <DisableableComponent disabled={config === null}>
   <div className="bg-gray-800 p-2 rounded-lg">
     <div className="flex justify-between mb-2">
       <span className="text-gray-400">FILTER</span>
       <div className="flex">
         <span className="text-gray-400 mr-2">MG {config?.shape !== undefined && config?.shape.includes('HIGH') ? 'HIGH' : 'LOW'} 24</span>
-        <button className="bg-gray-700 px-1">{'<'}</button>
-        <button className="bg-gray-700 px-1 ml-1">{'>'}</button>
       </div>
     </div>
     <div className="w-full h-32 bg-gray-700 mb-2">
-      {config?.shape !== undefined && config?.shape.includes('HIGH') ? <HiPass className={"w-full h-full"}/>: <LoPass className={"w-full h-full"} />}
+      {config?.shape !== undefined && config?.shape.includes('HIGH') ? <HiPass className={filterParams}/>: <LoPass className={filterParams} />}
     </div>
     <div className="flex justify-between mb-2">
       <Toggle label="A" isOn={config?.filterOscA ?? false} />
@@ -40,5 +40,6 @@ const FilterModule: React.FC<FilterProps> = ({config}: FilterProps) => (
   </div>
   </DisableableComponent>
 );
+}
 
 export default FilterModule;

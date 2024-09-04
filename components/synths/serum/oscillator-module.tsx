@@ -12,14 +12,13 @@ export interface OscillatorModuleProps {
 
 const OscillatorModule: React.FC<OscillatorModuleProps> = ({ title, config}: OscillatorModuleProps) => {
   return (
+    <div className="w-full h-full">
   <DisableableComponent disabled={config === null}>
-    <div className="bg-gray-800 p-2 rounded-lg mb-2">
+    <div className="w-full h-full bg-gray-800 p-2 rounded-lg mb-2">
       <div className="flex justify-between mb-2">
         <span className="text-gray-400">{title}</span>
         <div className="flex">
-          <span className="text-gray-400 mr-2">{config?.shape ?? ""}</span>
-          <button className="bg-gray-700 px-1">{'<'}</button>
-          <button className="bg-gray-700 px-1 ml-1">{'>'}</button>
+          <span className="text-gray-400 mr-2">{config?.shape.replace("_", " ") ?? ""}</span>
         </div>
       </div>
       <div className="flex justify-between mb-2">
@@ -43,6 +42,7 @@ const OscillatorModule: React.FC<OscillatorModuleProps> = ({ title, config}: Osc
       </div>
     </div>
   </DisableableComponent>
+    </div>
 )
 };
 

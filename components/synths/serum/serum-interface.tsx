@@ -13,14 +13,14 @@ type SerumProps = {
 };
 const SerumInterface: React.FC<SerumProps> = ({ config }: SerumProps) => {
   return (
-    <div className="h-auto bg-gray-900 p-4">
+    <div className="h-auto bg-black border border-white border-2 rounded-md p-4 m-4">
       <div className="flex flex-col">
-        <div className="flex flex-row py-2">
+        <div className="h-auto flex flex-row py-2">
           <div className="w-1/5 pr-2">
             <SubModule config={config.sub ?? null} />
             <NoiseModule config={config.noise ?? null} />
           </div>
-          <div className="flex flex-row w-3/5 px-2 mx-2 items-begin justify-between space-x-1">
+          <div className="flex flex-row w-3/5 h-auto px-2 mx-2 items-begin justify-between space-x-1">
             <div className="w-1/2">
               <OscillatorModule title="Osc A" config={config.oscA} />
             </div>
@@ -32,7 +32,7 @@ const SerumInterface: React.FC<SerumProps> = ({ config }: SerumProps) => {
             <FilterModule config={config.filter ?? null} />
           </div>
         </div>
-        <div className="h-auto flex flex-row items-center justify-evenly py-2">
+        <div className="h-96 flex flex-row items-center justify-evenly py-2 space-x-2">
           <EnvelopeModule title="Env 1" config={config.env1} />
           <EnvelopeModule title="Env 2" config={config.env2 ?? null} />
           <EnvelopeModule title="Env 3" config={config.env3 ?? null} />

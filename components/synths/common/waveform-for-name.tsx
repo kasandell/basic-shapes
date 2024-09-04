@@ -8,7 +8,7 @@ import Sine from '@/components/icons/waveforms/Sine';
 import BasicMini from '@/components/icons/waveforms/BasicMini';
 
 const WaveformForName = ({name}: {name: string}) => {
-  const twParams = "w-full h-full"
+  const twParams = "w-full h-full text-lime-300 stroke-2"
   const elems: {[id: string]: ReactNode} = {
     "SAW": <Saw className={twParams} />,
     "TRIANGLE": <Triangle className={twParams} />,
