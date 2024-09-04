@@ -16,9 +16,13 @@ const SerumInterface: React.FC<SerumProps> = ({ config }: SerumProps) => {
     <div className="h-auto bg-black border border-white border-2 rounded-md p-4 m-4">
       <div className="flex flex-col">
         <div className="h-auto flex flex-row py-2">
-          <div className="w-1/5 pr-2">
+          <div className="h-full flex flex-col space-y-0.5 w-1/5 pr-2">
+            <div className="h-1/2">
             <SubModule config={config.sub ?? null} />
+            </div>
+            <div className="h-1/2">
             <NoiseModule config={config.noise ?? null} />
+            </div>
           </div>
           <div className="flex flex-row w-3/5 h-auto px-2 mx-2 items-begin justify-between space-x-1">
             <div className="w-1/2">

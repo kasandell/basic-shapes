@@ -9,7 +9,8 @@ const EmptyEnvelopeWaveform = ({...props}) => {
       fill="none"
       stroke="currentColor"
       xmlns="http://www.w3.org/2000/svg"
-      {...props}
+      //{...props}
+      className="w-full h-full"
     >
     </svg>
   );

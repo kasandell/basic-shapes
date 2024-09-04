@@ -11,17 +11,21 @@ type EnvelopeProps = {
 }
 
 const EnvelopeModule: React.FC<EnvelopeProps> = ({title, config}: EnvelopeProps) => (
-  <DisableableComponent disabled={config === null}>
-    <div className="w-full h-full bg-gray-800 p-2 rounded-lg">
-      <p>{title}</p>
-      <div className="border border-zinc-600  bg-gray-700 rounded-md p-2 mb-2">
-        {config ?
-          <EnvelopeWaveform attack={config.attack} hold={config.hold} decay={config.decay} sustain={config.sustain}
-                            //@ts-ignore
-                            release={config.release} className="stroke-2 text-blue-500"/>
-          : <EmptyEnvelopeWaveform />
-        }
-      </div>
+  /*
+
+   */
+    <DisableableComponent disabled={config === null}>
+      <div className="w-full h-full bg-gray-800 p-2 rounded-lg">
+        <p>{title}</p>
+        <div className="h-48 border border-zinc-600  bg-gray-700 rounded-md p-2 mb-2">
+          {config ?
+            <EnvelopeWaveform attack={config.attack} hold={config.hold} decay={config.decay} sustain={config.sustain}
+              //@ts-ignore
+                              release={config.release} className="stroke-2 text-blue-500" />
+            : <EmptyEnvelopeWaveform />
+          }
+        </div>
+
         <div className="flex justify-between space-x-2">
           <Knob label="ATTACK" value={config?.attack ?? 0} min={0} max={32000} />
           <Knob label="HOLD" value={config?.hold ?? 0} min={0} max={32000} />
@@ -30,7 +34,7 @@ const EnvelopeModule: React.FC<EnvelopeProps> = ({title, config}: EnvelopeProps)
           <Knob label="RELEASE" value={config?.release ?? 0} min={0} max={32000} />
         </div>
       </div>
-  </DisableableComponent>
+    </DisableableComponent>
 );
 
 export default EnvelopeModule;

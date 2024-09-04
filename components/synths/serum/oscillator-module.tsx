@@ -12,7 +12,7 @@ export interface OscillatorModuleProps {
 
 const OscillatorModule: React.FC<OscillatorModuleProps> = ({ title, config}: OscillatorModuleProps) => {
   return (
-    <div className="w-full h-full">
+  <div className="w-full h-full">
   <DisableableComponent disabled={config === null}>
     <div className="w-full h-full bg-gray-800 p-2 rounded-lg mb-2">
       <div className="flex justify-between mb-2">
@@ -42,7 +42,7 @@ const OscillatorModule: React.FC<OscillatorModuleProps> = ({ title, config}: Osc
       </div>
     </div>
   </DisableableComponent>
-    </div>
+  </div>
 )
 };
 

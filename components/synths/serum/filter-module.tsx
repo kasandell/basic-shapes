@@ -13,8 +13,9 @@ type FilterProps = {
 const FilterModule: React.FC<FilterProps> = ({config}: FilterProps) => {
   const filterParams = 'w-full h-full stroke-2 text-blue-400'
   return (
+    <div className="w-full h-full">
   <DisableableComponent disabled={config === null}>
-  <div className="bg-gray-800 p-2 rounded-lg">
+  <div className="w-full h-full bg-gray-800 p-2 rounded-lg">
     <div className="flex justify-between mb-2">
       <span className="text-gray-400">FILTER</span>
       <div className="flex">
@@ -39,6 +40,7 @@ const FilterModule: React.FC<FilterProps> = ({config}: FilterProps) => {
     </div>
   </div>
   </DisableableComponent>
+    </div>
 );
 }
 

@@ -30,7 +30,8 @@ const EnvelopeWaveform = ({attack, hold, decay, sustain, release, ...props}: Env
       fill="none"
       stroke="currentColor"
       xmlns="http://www.w3.org/2000/svg"
-      {...props}
+      className="w-full h-full"
+      //{...props}
       //className="stroke-2"
     >
       <path d={`
