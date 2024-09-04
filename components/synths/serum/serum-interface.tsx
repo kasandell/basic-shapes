@@ -13,7 +13,7 @@ type SerumProps = {
 };
 const SerumInterface: React.FC<SerumProps> = ({ config }: SerumProps) => {
   return (
-    <div className="h-auto bg-black border border-white border-2 rounded-md p-4 m-4">
+    <div className="h-auto bg-black border border-white border-2 rounded-md p-4">
       <div className="flex flex-col">
         <div className="h-auto flex flex-row py-2">
           <div className="h-full flex flex-col space-y-0.5 w-1/5 pr-2">

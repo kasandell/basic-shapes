@@ -7,18 +7,14 @@ import {
   LFOConfig, PhaserEffect, ReverbEffect
 } from '@/components/synths/serum/config';
 import DisableableComponent from '@/components/ui/DisableableComponent/disableable-component';
-import LFOWaveform from '@/components/icons/waveforms/LFOWaveform';
-import Toggle from '@/components/synths/serum/toggle';
-import EmptyLfoWaveform from '@/components/icons/waveforms/EmptyLfoWaveform';
-import { compileNonPath } from 'next/dist/shared/lib/router/utils/prepare-destination';
-import ChorusModule from '@/components/synths/serum/chorus-module';
-import DistortionModule from '@/components/synths/serum/distortion-module';
-import CompressorModule from '@/components/synths/serum/compressor-module';
-import DelayModule from '@/components/synths/serum/delay-module';
-import EqualizerModule from '@/components/synths/serum/equalizer-module';
-import PhaserModule from '@/components/synths/serum/phaser-module';
-import FlangerModule from '@/components/synths/serum/flanger-module';
-import ReverbModule from '@/components/synths/serum/reverb-module';
+import ChorusModule from '@/components/synths/serum/fx/chorus-module';
+import DistortionModule from '@/components/synths/serum/fx/distortion-module';
+import CompressorModule from '@/components/synths/serum/fx/compressor-module';
+import DelayModule from '@/components/synths/serum/fx/delay-module';
+import EqualizerModule from '@/components/synths/serum/fx/equalizer-module';
+import PhaserModule from '@/components/synths/serum/fx/phaser-module';
+import FlangerModule from '@/components/synths/serum/fx/flanger-module';
+import ReverbModule from '@/components/synths/serum/fx/reverb-module';
 
 type EffectsBankProps = {
   config: EffectsRack | null

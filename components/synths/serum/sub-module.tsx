@@ -15,7 +15,7 @@ const SubModule: React.FC<SubProps> = ({config}: SubProps) => {
       <div className="bg-gray-800 p-2 rounded-lg mb-2">
         <div className="flex justify-between mb-2">
           <span className="text-gray-400">SUB</span>
-          <span className="text-gray-400">{config?.shape ?? ""}</span>
+          <span className="text-zinc-400 mr-2 font-bold">{config?.shape ?? ""}</span>
           <Toggle label="DIRECT OUT" isOn={config?.directOut ?? false} />
         </div>
         <div className="h-12 bg-gray-700 mb-2">

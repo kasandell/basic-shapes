@@ -46,7 +46,7 @@ export default async function guardedRun(input: string, synthType: SynthType) {
               </span>
             </a>
           </div>
-          <div className="flex w-full h-full pt-2">
+          <div className="flex flex-col items-center justify-center w-full h-full pt-2">
             {component}
           </div>
         </div>

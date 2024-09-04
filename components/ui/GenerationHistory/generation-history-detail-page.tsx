@@ -14,6 +14,11 @@ export default async function GenerationDetailPage({generation}: {generation: Ge
   return (
     <div className="w-full h-full p-2">
       <div className="flex flex-col">
+        <div className="w-full h-full flex flex-col md:flex-row items-center justify-evenly">
+          <div className="w-full flex items-center justify-center">
+            <h2 className="text-2xl font-bold mb-6">{generation.prompt}</h2>
+          </div>
+        </div>
         <div className="flex items-center justify-center py-2">
           <a href={`/api/vital/${generation.public_id}/`}>
             <Button>
@@ -23,8 +28,11 @@ export default async function GenerationDetailPage({generation}: {generation: Ge
               </span>
             </Button>
           </a>
-      </div>
-      <SerumInterface config={serumConfig} />
+        </div>
+
+        <div className="p-4">
+          <SerumInterface config={serumConfig} />
+        </div>
       </div>
     </div>
   );

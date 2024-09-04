@@ -18,7 +18,7 @@ const OscillatorModule: React.FC<OscillatorModuleProps> = ({ title, config}: Osc
       <div className="flex justify-between mb-2">
         <span className="text-gray-400">{title}</span>
         <div className="flex">
-          <span className="text-gray-400 mr-2">{config?.shape.replace("_", " ") ?? ""}</span>
+          <span className="text-zinc-400 mr-2 font-bold">{config?.shape.replace("_", " ") ?? ""}</span>
         </div>
       </div>
       <div className="flex justify-between mb-2">

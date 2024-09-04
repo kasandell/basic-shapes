@@ -1,16 +1,9 @@
 import React from 'react';
-import Knob from './knob';
+import Knob from '../knob';
 import {
-  ChorusEffect,
-  DistortionEffect,
-  EqualizerEffect, FlangerEffect,
-  OscillatorConfig,
-  PhaserEffect, ReverbEffect
+  ReverbEffect
 } from '@/components/synths/serum/config';
 import DisableableComponent from '@/components/ui/DisableableComponent/disableable-component';
-import WaveformForName from '@/components/synths/common/waveform-for-name';
-import NumericalWindow from '@/components/synths/serum/numerical-window';
-import { translateRate } from '@/utils/synth/display-helpers';
 import Toggle from '@/components/synths/serum/toggle';
 
 export interface ReverbModuleProps {
@@ -21,7 +14,7 @@ const ReverbModule: React.FC<ReverbModuleProps> = ({config}: ReverbModuleProps) 
   return (
   <DisableableComponent disabled={config === null}>
     <div className="w-full h-full flex flex-row rounded-md bg-gray-600 justify-between items-center p-2 my-2">
-      <p className="w-1/4">Reverb</p>
+      <p className="min-w-36 bg-green-700 p-2 text-black uppercase font-bold">Reverb</p>
       <div className="w-3/4 flex flex-row justify-between items-center">
         <div className="flex flex-col space-y-0.5">
           <Toggle label={"PLATE"} isOn={config?.type == 'PLATE' ?? true}/>

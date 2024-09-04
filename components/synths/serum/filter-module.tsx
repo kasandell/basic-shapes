@@ -19,7 +19,7 @@ const FilterModule: React.FC<FilterProps> = ({config}: FilterProps) => {
     <div className="flex justify-between mb-2">
       <span className="text-gray-400">FILTER</span>
       <div className="flex">
-        <span className="text-gray-400 mr-2">MG {config?.shape !== undefined && config?.shape.includes('HIGH') ? 'HIGH' : 'LOW'} 24</span>
+        <span className="text-zinc-400 mr-2 font-bold">MG {config?.shape !== undefined && config?.shape.includes('HIGH') ? 'HIGH' : 'LOW'} 24</span>
       </div>
     </div>
     <div className="w-full h-32 bg-gray-700 mb-2">
