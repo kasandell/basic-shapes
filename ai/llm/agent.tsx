@@ -16,8 +16,9 @@ export default async function run(input: string, synthType: SynthType) {
     console.log("running")
     await sanitize(input)
     await new Promise(f => setTimeout(f, 1));
-    const prompt = await createPrompt(input)
-    const output = await callModel(prompt)
+    const prompt = await createPrompt()
+    const spec = await createSpec()
+    const output = await callModel(prompt, spec, input)
     var obj = JSON.parse(output);
     obj = camelcaseKeysDeep(obj);
     // handle if not in synth key
@@ -33,23 +34,27 @@ export default async function run(input: string, synthType: SynthType) {
   }
 }
 
-async function createPrompt(input: string): Promise<string> {
+async function createPrompt(): Promise<string> {
   var prompt = PROMPT_TEMPLATE;
-  //await fs.readFile(process.cwd() + '/data/prompt.txt', 'utf8');
-  const spec = await loadSpecFile();
-  return prompt.replace('{{user_input}}', input).replace('{{spec}}', spec);
+  return prompt
 }
 
+async function createSpec(): Promise<string> {
+  var spec = SERUM_SPEC;
+  return spec
+}
+
+/*
 async function loadSpecFile(): Promise<string> {
   //return await fs.readFile(process.cwd() + '/data/serum.yml', 'utf8')
   return SERUM_SPEC;
-}
+}*/
 
-async function callModel(prompt: string): Promise<string> {
+async function callModel(systemPrompt: string, synthSpec: string, userPrompt: string): Promise<string> {
   //const output =  await runAnthropic(prompt);
   //console.log(output);
   //return await fs.readFile(process.cwd() + '/ai/prompt/output_6.json', 'utf8')
-  return await runAnthropic(prompt);
+  return await runAnthropic(systemPrompt, synthSpec, userPrompt);
 }
 
 async function sanitize(input: string): Promise<void> {

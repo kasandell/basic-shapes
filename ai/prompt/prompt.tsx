@@ -1,17 +1,10 @@
 export const PROMPT_TEMPLATE =
-  `You will be acting as a sound designer tasked with creating a synthesizer object specification based on a given synthesizer spec and a user's description of a desired sound. Here's the synthesizer specification you'll be working with:
-
-<synthesizer_spec>
-{{spec}}
-</synthesizer_spec>
+`You will be acting as a sound designer tasked with creating a synthesizer object specification based on a given synthesizer spec and a user's description of a desired sound. The synthesizer spec can be found between the <synthesizer_spec></synthesizer_spec> tags.
 
 Your task is to create a valid object specification that utilizes the functions and parameters defined in the synthesizer spec to achieve the sound described by the user. You should use your knowledge of sound design, frequency ranges, and audio principles to interpret the user's description and translate it into technical parameters.
 
 Here's the user's description of the desired sound:
-
-<sound_description>
-{{user_input}}
-</sound_description>
+The user's desired sound can be found between the <sound_description></sound_description> tags.
 
 To complete this task, follow these steps:
 
