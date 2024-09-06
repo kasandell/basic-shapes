@@ -15,13 +15,13 @@ export async function runAnthropic(systemPrompt: string, synthSpec: string, user
         type: "text",
         text: systemPrompt,
         //@ts-ignore
-        cache_control: {type: "ephemeral"}
+        //cache_control: {type: "ephemeral"}
       },
       {
         type: "text",
         text: `<synthesizer_spec>${synthSpec}</synthesizer_spec>`,
         //@ts-ignore
-        cache_control: {type: "ephemeral"}
+        //cache_control: {type: "ephemeral"}
       }
     ],
     messages: [{ role: 'user', content: `<sound_description>${userPrompt}</sound_description>` }],
