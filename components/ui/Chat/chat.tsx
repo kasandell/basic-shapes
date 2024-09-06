@@ -17,6 +17,7 @@ export function Chat() {
   const [didError, setDidError] = useState(false);
   const onSubmit = async () => {
     setOutput(null);
+    setPublicId(null);
     setDidError(false);
     setIsGenerating(true);
     try {
