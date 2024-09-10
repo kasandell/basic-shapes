@@ -35,6 +35,10 @@ To complete this task, follow these steps:
 5. Double-check your specification:
    - Verify that all used functions and parameters are present in the original synthesizer spec
    - Ensure the specification is logically sound and likely to produce the desired result
+   
+6. Use LFO's and Envelopes sparingly
+   - 1-2 modulations goes a long way
+   - DO NOT SET AN LFO_INPUT OR ENV_INPUT TO MORE THAN 20% IN EITHER DIRECTION. EVER
 
 When creating your specification, keep these guidelines in mind:
 - Use realistic frequency ranges for instruments (e.g., 20 Hz - 20 kHz for human hearing range)

@@ -783,7 +783,7 @@ export const SERUM_SPEC =
             - LFO_2
         amount:
           description: the percentage of the input range to use. negative percentage will trigger the lfo backwards through input space. the lfo will move through the input space until it reaches the static value defined for the given control
-          $ref: "#/components/schemas/positive_negative_percentage"
+          $ref: "#/components/schemas/positive_negative_modulation"
     envelope_input:
       description: a modulation for a given control based on an envelope. envelope range represents how much of the input control the envelope takes up
       params:
@@ -796,7 +796,7 @@ export const SERUM_SPEC =
             - ENV_3
         amount:
           description: the percentage of the input range to use. negative percentage will trigger the envelope backwards through input space. the envelope will move through the input space until it reaches the static value defined for the given control
-          $ref: "#/components/schemas/positive_negative_percentage"
+          $ref: "#/components/schemas/positive_negative_modulation"
     controllable_value:
       description: a controllable value that has a set value, and a possible modulation through an envelope OR low frequency oscillator. DO NOT SET BOTH. inhereting objects will override the value and description for what they control
       type: object
@@ -823,6 +823,11 @@ export const SERUM_SPEC =
       type: integer
       min: -100
       max: 100
+    positive_negative_modulation:
+      description: a percentage value that can be positive or negative (negative inverts the effect)
+      type: integer
+      min: -20
+      max: 20
     coarse_tuning:
       description: a float value representing a smooth distribution over semitones from the root note to change the tuning by. note 12 semitones in an octave
       type: number
